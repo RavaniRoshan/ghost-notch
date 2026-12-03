@@ -1,4 +1,4 @@
-﻿# Submission checklist
+# Submission checklist
 
 Official deadline: Saturday 5 December 2026, 03:30 IST.
 Target: Friday 4 December 2026, 22:00 IST. That leaves 5.5 hours for problems.
@@ -12,7 +12,7 @@ Tick a box only after checking it from a signed-out browser or a clean clone. It
 - [x] The three first-round defects (table width, opening frame, inline scale errors) and the +6 example picker are fixed and re-verified. 0 open defects.
 
 ## Repository
-- [ ] OWNER: create the public GitHub repo and push. No remote exists yet. URL: ______
+- [x] Public GitHub repo created. URL: https://github.com/RavaniRoshan/ghost-notch
 - [ ] MIT licence visible on the repo front page (the `LICENSE` file is in the repo; GitHub detects it).
 - [ ] `.kiro/` is tracked and visible (specs, steering, hooks, agents). `hook-runs.log` stays gitignored.
 - [ ] README has the pitch, a 30-second judge walkthrough, setup and verify commands, file types and known limits, and a "Judging materials" section that links `submission/`.
@@ -21,7 +21,7 @@ Tick a box only after checking it from a signed-out browser or a clean clone. It
 - [ ] A fresh clone works: `npm ci`, `npm run typecheck`, `npm test`, `npm run build`.
 
 ## App
-- [ ] OWNER: publish `dist/` using the README "Publish" steps. The build uses relative asset paths. URL: ______
+- [x] `dist/` published to GitHub Pages (`gh-pages` branch). URL: https://ravaniroshan.github.io/ghost-notch/
 - [ ] Opened from a signed-out or private window. The mismatch shows, Walk the seam works, print works, sample scans download and import, the licence link works.
 - [ ] No console errors on load and on the main flow, on the public URL.
 - [ ] OWNER: the app stays free and live through 29 January 2027 Pacific time. Choose a host with no expiry. Host: ______

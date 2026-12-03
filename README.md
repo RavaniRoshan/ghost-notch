@@ -1,4 +1,4 @@
-﻿# Ghost Notch
+# Ghost Notch
 
 Two pattern pieces are sewn along a seam. Their notches should meet. Ghost Notch walks one piece along the other, shows where the first notch fails to meet by how many millimetres, proposes one notch move, and prints a correction slip at actual size.
 
@@ -48,7 +48,7 @@ JPG and PNG, flat scans or straight-on digital crops at one uniform scale. Per p
 
 ## Publish (static host)
 
-The build uses `base: './'`, so every asset URL is relative and `dist/` works at a site root or under a sub-path. No server code, no history routes. Nothing here has been run for you: no remote or deploy target is configured in this repository. The owner runs one of these.
+The build uses `base: './'`, so every asset URL is relative and `dist/` works at a site root or under a sub-path. No server code, no history routes. Live app: https://ravaniroshan.github.io/ghost-notch/. Repository: https://github.com/RavaniRoshan/ghost-notch. The live copy is served from the `gh-pages` branch.
 
 Netlify, drag and drop: run `npm ci` and `npm run build`, then drop the `dist/` folder onto https://app.netlify.com/drop.
 

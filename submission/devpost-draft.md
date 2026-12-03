@@ -1,4 +1,4 @@
-﻿# Ghost Notch: Devpost draft (pass 2)
+# Ghost Notch: Devpost draft (pass 2)
 
 Status: numbers come from `evidence/verification-report.md` (independent verifier, re-verification on tag `fix-1`) and `evidence/verification/` in this repo. Lines starting `OWNER:` need a person before submission. Delete this paragraph when the OWNER lines are done.
 
@@ -84,14 +84,14 @@ Stack: Vite, TypeScript, React, SVG, print CSS, Vitest, fast-check, Playwright, 
 
 No account or install is needed.
 
-1. Open the app. OWNER: publish `dist/` (see the README, "Publish") and put the public URL here after opening it in a signed-out window.
+1. Open the app: https://ravaniroshan.github.io/ghost-notch/
 2. Press **Walk the seam**. The ghost collar walks the neckline and stops at the shoulder. You should see both 180.0 mm totals and the text "On Collar, the shoulder mark is 12.0 mm late, measured from center back."
 3. Press **Apply correction**. Both intervals show 0.0 mm and the verdict is Match. Press **Undo** to restore the original. Type 80 in the collar notch field to see +8.0 / -8.0.
 4. To see ease: pick **Cloak collar, +6 ease declared** in the **Example** menu. +6 mm is declared on a +6 mm excess, so both residuals read 0.0 and the verdict is Match. Clear the ease field and the residual becomes +6.0 mm with a mismatch. Pick the collar that is 12 mm too long: the totals differ, and the app says a notch move cannot fix it.
 5. Press **Print correction** (it is enabled after a correction is applied). Choose A4 or Letter, turn off "Fit to page" (scale 100%), and print or Save as PDF. The bar should measure 50 mm with a ruler.
 6. Try **Check my pattern**. Download the two sample scans from the app. For each scan, set the scale from the 100 mm printed ruler (click the two tall end ticks, type 100), trace the dashed line (5 points), and place the notch on the red tick. For scan B choose "The last point I traced" as the start. Tick "Both pieces start at the same landmark" and open the workbench. Expected: both lines 140.0 mm, notch 62.0 mm on A and 53.5 mm on B, residuals -8.5 / +8.5 mm. A hand trace gives an estimate, so expect a small difference. The result starts as an observation until you confirm the intended ease.
 7. Try bad input: a PDF file, a corrupt image, a click outside the image, a notch away from the line, a scale distance of 0. Each shows a message you can recover from, and "Open in workbench" stays disabled with a reason until everything is set.
-8. Source and setup. OWNER: create the public GitHub repo and put its URL here. Commands, all passed on the integrated tree: `npm ci`, `npm run typecheck`, `npm test`, `npm run e2e` (first time: `npx playwright install chromium`), `npm run build`, `npm run preview`.
+8. Source and setup: https://github.com/RavaniRoshan/ghost-notch . Commands, all passed on the integrated tree: `npm ci`, `npm run typecheck`, `npm test`, `npm run e2e` (first time: `npx playwright install chromium`), `npm run build`, `npm run preview`.
 
 Keyboard: every control is labelled and the scrubber works with the arrow keys, Home, End and Page Up. With reduced motion on, the animation stops and the static results view is shown.
 
