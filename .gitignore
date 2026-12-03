@@ -7,3 +7,6 @@ playwright-report/
 .vite/
 __pycache__/
 .kiro/hooks/hook-runs.log
+submission/video/*.mp4
+submission/video/*.wav
+submission/video/*.webm
