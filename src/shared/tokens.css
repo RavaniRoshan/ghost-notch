@@ -10,7 +10,7 @@
  *   cream  = paper, and the primary action
  *   yellow = keyboard focus only
  * Contrast (checked, WCAG 2.x): text on surfaces >= 7:1, dim text >= 6:1, late text >= 7:1,
- * white on --gn-late-strong 7.0:1, ink on cream 13:1.
+ * white on --gn-late-strong 6.9:1, ink on cream 13.2:1 (old white on #e8344f was 4.2:1).
  */
 :root {
   /* Surfaces: page, level 1 (cards), level 2 (inset: tiles, inputs, table head) */
@@ -37,7 +37,7 @@
   --gn-thread: #e8344f; /* graphics only (lines, glyphs) */
   --gn-thread-ink: #b0102b;
   --gn-late-text: #ff9aa9; /* text on dark surfaces */
-  --gn-late-strong: #b3122b; /* white text on this: 7.0:1 */
+  --gn-late-strong: #b3122b; /* white text on this: 6.9:1 */
   --gn-late-soft: rgba(232, 52, 79, 0.14);
   /* Text */
   --gn-text: #f3efe4;
