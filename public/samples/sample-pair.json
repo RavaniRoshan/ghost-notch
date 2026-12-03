@@ -1,0 +1,150 @@
+{
+  "generatedBy": "public/samples/make-samples.mjs",
+  "pieces": {
+    "a": {
+      "file": "sample-scan-a.png",
+      "role": "reference",
+      "pxPerMm": 5,
+      "imageSizePx": [
+        855,
+        394
+      ],
+      "startLandmarkNote": "Start landmark (dot) is at the LEFT end. Trace left to right: the start is the first point traced.",
+      "startsAt": "first",
+      "scalePx": {
+        "a": [
+          90,
+          303.49635451740687
+        ],
+        "b": [
+          590,
+          303.49635451740687
+        ],
+        "knownMm": 100
+      },
+      "tracePx": [
+        [
+          90,
+          166.0103516286336
+        ],
+        [
+          249.74774553360444,
+          107.86692726326991
+        ],
+        [
+          453.9676586424123,
+          90
+        ],
+        [
+          642.1185917033107,
+          116.44288918241243
+        ],
+        [
+          764.4701429532585,
+          173.49635451740687
+        ]
+      ],
+      "notchPx": [
+        389.2150032664489,
+        95.66512327859778
+      ],
+      "truth": {
+        "stitchingLengthMm": 140,
+        "notchFromStartMm": 62,
+        "notchFromFirstTracedPointMm": 62
+      }
+    },
+    "b": {
+      "file": "sample-scan-b.png",
+      "role": "moving",
+      "pxPerMm": 8,
+      "imageSizePx": [
+        1380,
+        643
+      ],
+      "startLandmarkNote": "Start landmark (dot) is at the RIGHT end. Trace left to right: the start is the LAST point traced.",
+      "startsAt": "last",
+      "scalePx": {
+        "a": [
+          144,
+          498.03785374625903
+        ],
+        "b": [
+          944,
+          498.03785374625903
+        ],
+        "knownMm": 100
+      },
+      "tracePx": [
+        [
+          144,
+          290.03785374625903
+        ],
+        [
+          486.38034586625525,
+          178.79173577127796
+        ],
+        [
+          725.0656007546409,
+          203.8785669555147
+        ],
+        [
+          1006.7721097659769,
+          144
+        ],
+        [
+          1235.2475084648092,
+          184.28637721872786
+        ]
+      ],
+      "notchPx": [
+        815.055180022151,
+        184.75069140028086
+      ],
+      "truth": {
+        "stitchingLengthMm": 140,
+        "notchFromStartMm": 53.5,
+        "notchFromFirstTracedPointMm": 86.5
+      }
+    }
+  },
+  "expected": {
+    "landmarks": [
+      "Start",
+      "Match mark",
+      "End"
+    ],
+    "referencePiece": "a",
+    "movingPiece": "b",
+    "ease": [
+      0,
+      0
+    ],
+    "intervalsMm": {
+      "reference": [
+        62,
+        78
+      ],
+      "moving": [
+        53.5,
+        86.5
+      ]
+    },
+    "residualsMm": [
+      -8.5,
+      8.5
+    ],
+    "cumOffsetsMm": [
+      -8.5,
+      0
+    ],
+    "totalResidualMm": 0,
+    "readout": "With intent confirmed and tolerance 2 mm: Match mark on piece B is 8.5 mm early, measured from start. Suggested move +8.5 mm toward End (53.5 to 62.0 mm).",
+    "suggestionDeltaMm": 8.5
+  },
+  "tolerance": {
+    "residualToleranceMm": 1.5,
+    "why": "A careful click lands within about 1.5 px of a vertex or ruler tick. At 5 px/mm (piece A) and 8 px/mm (piece B) one px is 0.2 mm and 0.125 mm; a 1 px error on every point of both traces and both scale ends moves a residual by well under 1.5 mm."
+  },
+  "howObtained": "Constructed, not measured. Each stitching line is four straight segments whose lengths (mm) and headings (degrees) are written in make-samples.mjs, so lengths (140 mm each) and notch distances are exact by construction. The printed ruler is exactly 100 mm at the stated pixels-per-mm. Pixel positions are derived from the millimetre truth. The expected residuals come from this arithmetic, not from Ghost Notch code."
+}
