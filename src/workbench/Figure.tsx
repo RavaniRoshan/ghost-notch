@@ -71,7 +71,11 @@ export function Figure(p: Props) {
   const pose = walkPose(refPath, movPath, d);
   const m = pose.matrix;
   const { vb } = geo;
-  const pct = (q: Pt) => ({ left: `${((q.x - vb.x) / vb.w) * 100}%`, top: `${((q.y - vb.y) / vb.h) * 100}%` });
+  // Labels near a side edge hang inward instead of being cut off (the shift is a CSS variable read by .wb-lbl).
+  const pct = (q: Pt): React.CSSProperties => {
+    const x = ((q.x - vb.x) / vb.w) * 100;
+    return { left: `${x}%`, top: `${((q.y - vb.y) / vb.h) * 100}%`, ['--tx' as string]: x < 22 ? '-8%' : x > 78 ? '-92%' : '-50%' };
+  };
 
   const refNotchPts = input.reference.notches.map((n) => pointAt(refPath, n));
   const markPt = (n: number) => apply(m, pointAt(movPath, Math.min(n, pathLength(movPath))));

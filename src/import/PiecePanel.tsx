@@ -323,6 +323,7 @@ export const PiecePanel = forwardRef<PanelHandle, Props>(function PiecePanel(pro
           inputMode="decimal"
           min="0"
           step="any"
+          aria-invalid={!!img && !sc.ok && draft.mmText.trim() !== ''}
           data-testid={`scale-mm-${id}`}
           value={draft.mmText}
           onChange={(e) => {
@@ -331,6 +332,11 @@ export const PiecePanel = forwardRef<PanelHandle, Props>(function PiecePanel(pro
           }}
         />
       </div>
+      {img && !sc.ok && (draft.mmText.trim() !== '' || draft.scaleA || draft.scaleB) && (
+        <p className="im-inline-error" role="alert" data-testid={`scale-error-${id}`}>
+          <strong>{sc.problem.message}</strong> <span>{sc.problem.hint}</span>
+        </p>
+      )}
       <div className="im-row">
         <label htmlFor={`im-start-${id}`}>Start of line is at</label>
         <select id={`im-start-${id}`} data-testid={`starts-at-${id}`} value={piece.startsAt} onChange={(e) => onStartsAt(e.target.value as 'first' | 'last')}>

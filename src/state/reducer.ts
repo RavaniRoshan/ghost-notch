@@ -1,4 +1,4 @@
-import { LANDMARKS, DEFAULT_TOLERANCE_MM, pieces as fx } from '../fixtures';
+import { LANDMARKS, DEFAULT_TOLERANCE_MM, cases, pieces as fx } from '../fixtures';
 import type { Action, AppState, PieceInput } from './types';
 import { movingPiece, selectDerived, selectInput, walkToStored } from './selectors';
 
@@ -108,6 +108,22 @@ export function reducer(s: AppState, a: Action): AppState {
       return { ...s, screen: a.screen, lastError: null };
     case 'LOAD_SAMPLE':
       return { ...initialState(), revision: s.revision + 1, screen: s.screen, paper: s.paper, ui: { ...baseUi, reducedMotion: s.ui.reducedMotion } };
+    case 'LOAD_CASE': {
+      // A named fixture case, with the ease its maker intended already declared.
+      const c = cases[a.caseId];
+      if (!c) return fail(s, 'unknown_case', 'That example does not exist.');
+      return {
+        ...initialState(),
+        revision: s.revision + 1,
+        paper: s.paper,
+        pieces: [samplePiece(c.reference), samplePiece(c.moving)],
+        referenceId: c.reference.id,
+        ease: c.ease.slice(),
+        tolerance: c.tolerance,
+        intentConfirmed: c.intentConfirmed,
+        ui: { ...baseUi, reducedMotion: s.ui.reducedMotion },
+      };
+    }
     case 'START_OVER':
       return { ...initialState(), revision: s.revision + 1, paper: s.paper, ui: { ...baseUi, reducedMotion: s.ui.reducedMotion } };
     case 'START_IMPORT':

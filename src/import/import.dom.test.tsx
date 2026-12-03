@@ -42,15 +42,19 @@ describe('ImportScreen', () => {
     expect(err.textContent).toMatch(/jpg or \.png/i);
   });
 
-  it('Open in workbench with nothing set reports the first missing item instead of leaving', () => {
-    mount();
-    fireEvent.click(screen.getByTestId('import-open-workbench'));
-    expect(screen.getByTestId('import-error').textContent).toMatch(/has no image/);
-  });
 
   it('a step button with no point selected explains what to do', () => {
     mount();
     fireEvent.click(screen.getByTestId('trace-step-left'));
     expect(screen.getByTestId('import-error').textContent).toMatch(/No point is selected/);
+  });
+});
+
+describe('ImportScreen: scale errors and the Open button', () => {
+  it('Open in workbench is disabled with a reason until the checklist is complete', () => {
+    mount();
+    const open = screen.getByTestId('import-open-workbench') as HTMLButtonElement;
+    expect(open.disabled).toBe(true);
+    expect(screen.getByTestId('open-disabled-reason').textContent).toMatch(/has no image/);
   });
 });

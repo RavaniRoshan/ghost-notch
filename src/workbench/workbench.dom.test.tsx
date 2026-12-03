@@ -70,6 +70,8 @@ describe('workbench: signature case', () => {
   it('scrubber moves the playhead from the keyboard', () => {
     mount();
     const sc = screen.getByTestId('scrubber') as HTMLInputElement;
+    expect(sc.getAttribute('aria-valuetext')).toBe('72.0 mm'); // opens on the static result
+    fireEvent.keyDown(sc, { key: 'Home' });
     expect(sc.getAttribute('aria-valuetext')).toBe('0.0 mm');
     fireEvent.keyDown(sc, { key: 'ArrowRight' });
     expect(sc.getAttribute('aria-valuetext')).toBe('1.0 mm');
@@ -83,7 +85,6 @@ describe('workbench: signature case', () => {
 
   it('reduced motion jumps to the stop and shows the static result with both marks and the dimension', () => {
     mount();
-    expect(screen.queryByTestId('dimension-line')).toBeNull();
     fireEvent.click(screen.getByLabelText('Reduce motion'));
     expect(screen.getByTestId('scrubber').getAttribute('aria-valuetext')).toBe('72.0 mm');
     expect(screen.getByTestId('dimension-line')).toBeTruthy();
@@ -149,5 +150,60 @@ describe('workbench: variants', () => {
     click('swap-reference');
     click('direction-toggle');
     expect(text('mismatch-text')).toBe('On Collar, the shoulder mark is 12.0 mm early, measured from front.');
+  });
+});
+
+describe('workbench: fix cycle 1', () => {
+  it('opens on the static result: the dimension line and 12 mm tag show before anything is pressed', () => {
+    mount();
+    expect(screen.getByTestId('dimension-label').textContent).toContain('12.0 mm');
+    expect(screen.getByTestId('stop-text')).toBeTruthy();
+    expect(screen.getByTestId('walk-the-seam').textContent).toBe('Walk the seam');
+  });
+
+  it('edge labels hang inward so "Center back" is not cut off', () => {
+    const { container } = mount();
+    const first = container.querySelector('.wb-lbl') as HTMLElement;
+    expect(first.textContent).toBe('Center back');
+    expect(first.style.getPropertyValue('--tx')).toBe('-8%');
+  });
+
+  it('keeps the residual and offset columns and drops the status column', () => {
+    mount();
+    const heads = Array.from(screen.getByTestId('interval-table').querySelectorAll('thead th')).map((h) => h.textContent);
+    expect(heads.some((h) => /Interval residual/.test(h!))).toBe(true);
+    expect(heads.some((h) => /Offset from/.test(h!))).toBe(true);
+    expect(heads).not.toContain('Status');
+    expect(screen.getByTestId('totals-status').textContent).toContain('Totals compatible');
+    expect(screen.getByTestId('interval-row-0').getAttribute('data-out')).toBe('true');
+  });
+
+  it('example picker loads each case with its ease declared', () => {
+    mount();
+    const pick = (v: string) => fireEvent.change(screen.getByTestId('example-select'), { target: { value: v } });
+    pick('ease');
+    expect(text('total-moving')).toBe('186.0 mm');
+    expect((screen.getByTestId('ease-input-0') as HTMLInputElement).value).toBe('6');
+    expect(text('residual-0')).toBe('0.0 mm');
+    expect(screen.getByTestId('verdict').getAttribute('data-verdict')).toBe('match');
+    click('intent-confirmed');
+    expect(screen.getByTestId('verdict').getAttribute('data-verdict')).toBe('match');
+    setNum('ease-input-0', '0');
+    expect(text('residual-0')).toBe('+6.0 mm');
+    pick('totalMismatch');
+    expect(text('total-moving')).toBe('192.0 mm');
+    expect(text('refusal-text')).toContain('Moving a notch cannot fix a different seam length');
+    pick('signature');
+    expect(text('total-moving')).toBe('180.0 mm');
+    expect(text('residual-0')).toBe('+12.0 mm');
+  });
+
+  it('un-confirming intent on the ease example turns the verdict into an observation', () => {
+    mount();
+    fireEvent.change(screen.getByTestId('example-select'), { target: { value: 'ease' } });
+    expect(screen.getByTestId('verdict').getAttribute('data-verdict')).toBe('match');
+    setNum('ease-input-0', '0');
+    click('intent-confirmed');
+    expect(screen.getByTestId('verdict').getAttribute('data-verdict')).toBe('observation');
   });
 });

@@ -245,3 +245,33 @@ describe('navigation, start over and import', () => {
     expect(() => selectDerived({ ...initialState(), pieces: [blankImportedPiece('a', 'A'), blankImportedPiece('b', 'B')], referenceId: 'a' })).not.toThrow();
   });
 });
+
+describe('LOAD_CASE (example picker)', () => {
+  it('ease case arrives with +6 declared: zero residual and match; clearing ease mismatches and is refused', () => {
+    let s = run(initialState(), { type: 'LOAD_CASE', caseId: 'ease' });
+    expect(s.ease).toEqual([6, 0]);
+    expect(selectAnalysis(s)!.verdict).toBe('match');
+    close(residuals(s)[0]!, 0);
+    s = run(s, { type: 'SET_EASE', index: 0, value: 0 });
+    expect(selectAnalysis(s)!.verdict).toBe('mismatch');
+    const sug = selectDerived(s).suggestion;
+    expect(sug && sug.status === 'refused' && sug.reason).toBe('totals_incompatible');
+  });
+
+  it('declared ease with intent unconfirmed is an observation', () => {
+    const s = run(initialState(), { type: 'LOAD_CASE', caseId: 'ease' }, { type: 'SET_INTENT_CONFIRMED', value: false });
+    expect(selectAnalysis(s)!.verdict).toBe('match');
+    const s2 = run(s, { type: 'SET_EASE', index: 0, value: 0 });
+    expect(selectAnalysis(s2)!.verdict).toBe('observation');
+  });
+
+  it('total mismatch case cannot be fixed by a notch; signature returns to the sample; history is cleared', () => {
+    let s = run(initialState(), { type: 'APPLY_CORRECTION' }, { type: 'LOAD_CASE', caseId: 'totalMismatch' });
+    expect(s.working).toBeNull();
+    expect(s.past).toEqual([]);
+    const sug = selectDerived(s).suggestion;
+    expect(sug && sug.status === 'refused' && sug.reason).toBe('totals_incompatible');
+    s = run(s, { type: 'LOAD_CASE', caseId: 'signature' });
+    close(residuals(s)[0]!, 12);
+  });
+});

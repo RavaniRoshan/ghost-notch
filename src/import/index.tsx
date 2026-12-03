@@ -214,11 +214,12 @@ export function ImportScreen() {
           <input type="checkbox" data-testid="confirm-start" checked={startConfirmed} onChange={(e) => setStartConfirmed(e.target.checked)} />
           Both pieces start at the same landmark
         </label>
-        <ul className="im-todo" data-testid="import-checklist" aria-live="polite">
+        <ul className="im-todo" id="im-checklist" data-testid="import-checklist" aria-live="polite">
           {missing.length === 0 ? <li>Ready: both pieces are set up.</li> : missing.map((m, i) => <li key={i}>{m.message}</li>)}
         </ul>
         <div className="im-row">
-          <button type="button" className="gn-primary" data-testid="import-open-workbench" onClick={openWorkbench}>Open in workbench</button>
+          <button type="button" className="gn-primary" data-testid="import-open-workbench" disabled={missing.length > 0} aria-describedby="im-checklist" onClick={openWorkbench}>Open in workbench</button>
+          {missing.length > 0 && <span className="im-dim" data-testid="open-disabled-reason">Not ready yet: {missing[0]!.message}</span>}
           <button type="button" data-testid="import-start-over" onClick={startOver}>Start over</button>
         </div>
       </section>

@@ -58,12 +58,12 @@ export function Workbench() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.ui.playing, target, dispatch]);
 
-  // Reduced motion: jump to the stop and show the static results instead of animating.
+  // Opening frame (and any new measurement): show the static result, the gap and its dimension, at the stop.
+  // Walk the seam still restarts at 0 and animates. Reduced motion also stops a running walk.
   useEffect(() => {
-    if (reduced && input) {
-      dispatch({ type: 'SET_PLAYING', playing: false });
-      dispatch({ type: 'SET_PLAYHEAD', d: target });
-    }
+    if (!input) return;
+    if (reduced) dispatch({ type: 'SET_PLAYING', playing: false });
+    if (reduced || !s.ui.playing) dispatch({ type: 'SET_PLAYHEAD', d: target });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced, s.revision, target, !!input]);
 
@@ -101,6 +101,7 @@ export function Workbench() {
   };
 
   const anyImport = s.pieces.some((p) => p.source === 'imported');
+  const exampleValue = anyImport ? '' : s.pieces.some((p) => p.id === 'collarEase') ? 'ease' : s.pieces.some((p) => p.id === 'collarLong') ? 'totalMismatch' : 'signature';
   const error = s.lastError && (
     <div role="alert" className="wb-alert" data-testid="workbench-error">
       <span>{s.lastError.message}</span>
@@ -112,6 +113,20 @@ export function Workbench() {
     <header className="wb-head">
       <h1 className="wb-title">Ghost Notch</h1>
       <div className="wb-head-actions">
+        <label className="wb-example">
+          <span>Example</span>
+          <select
+            data-testid="example-select"
+            aria-label="Example"
+            value={exampleValue}
+            onChange={(e) => dispatch({ type: 'LOAD_CASE', caseId: e.target.value as 'signature' | 'ease' | 'totalMismatch' })}
+          >
+            {exampleValue === '' && <option value="" disabled>Your pattern</option>}
+            <option value="signature">Cloak collar, no ease (12 mm late)</option>
+            <option value="ease">Cloak collar, +6 ease declared</option>
+            <option value="totalMismatch">Collar 12 mm too long</option>
+          </select>
+        </label>
         <button type="button" data-testid="check-my-pattern" onClick={() => dispatch({ type: 'START_IMPORT' })}>{STRINGS.checkMyPattern}</button>
         <button type="button" data-testid="start-over" onClick={() => dispatch({ type: 'START_OVER' })}>{STRINGS.startOver}</button>
       </div>
@@ -239,7 +254,6 @@ export function Workbench() {
                 <th scope="col" title="Where the moving mark sits against the reference mark, measured from the start">Offset from {start}</th>
                 {showCompare && <th scope="col">Original residual</th>}
                 {showCompare && <th scope="col">Original offset</th>}
-                <th scope="col">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -247,10 +261,10 @@ export function Workbench() {
                 const out = !r.withinTolerance || Math.abs(r.cumOffset) > s.tolerance + 1e-9;
                 return (
                   <tr key={i} data-testid={`interval-row-${i}`} data-out={out}>
-                    <th scope="row">{r.name}</th>
-                    <td>{formatMm(r.refLen)}</td>
-                    <td>{formatMm(r.movLen)}</td>
-                    <td>
+                    <th scope="row">{r.name}<span className="gn-sr-only">{out ? ' (outside tolerance)' : ' (within tolerance)'}</span></th>
+                    <td data-label={input.reference.name}>{formatMm(r.refLen)}</td>
+                    <td data-label={input.moving.name}>{formatMm(r.movLen)}</td>
+                    <td data-label="Intended ease (mm)">
                       <NumberField
                         testId={`ease-input-${i}`}
                         label={`Intended ease, ${r.name} (mm)`}
@@ -258,11 +272,10 @@ export function Workbench() {
                         onCommit={(v) => dispatch({ type: 'SET_EASE', index: easeIndex(i), value: v })}
                       />
                     </td>
-                    <td data-testid={`residual-${i}`}>{formatSignedMm(r.residual)}</td>
-                    <td data-testid={`offset-${i}`}>{formatSignedMm(r.cumOffset)}</td>
+                    <td data-label="Interval residual" data-testid={`residual-${i}`}>{formatSignedMm(r.residual)}</td>
+                    <td data-label={`Offset from ${start}`} data-testid={`offset-${i}`}>{formatSignedMm(r.cumOffset)}</td>
                     {showCompare && <td>{formatSignedMm(orig!.rows[i]!.residual)}</td>}
                     {showCompare && <td>{formatSignedMm(orig!.rows[i]!.cumOffset)}</td>}
-                    <td>{out ? '\u25B2 Outside tolerance' : '\u25CF Within tolerance'}</td>
                   </tr>
                 );
               })}
@@ -270,18 +283,18 @@ export function Workbench() {
             <tfoot>
               <tr data-testid="totals-row">
                 <th scope="row">Total</th>
-                <td>{formatMm(t.ref)}</td>
-                <td>{formatMm(t.moving)}</td>
-                <td>{formatSignedMm(t.ease)}</td>
-                <td data-testid="total-residual">{formatSignedMm(t.residual)}</td>
+                <td data-label={input.reference.name}>{formatMm(t.ref)}</td>
+                <td data-label={input.moving.name}>{formatMm(t.moving)}</td>
+                <td data-label="Intended ease (mm)">{formatSignedMm(t.ease)}</td>
+                <td data-label="Interval residual" data-testid="total-residual">{formatSignedMm(t.residual)}</td>
                 <td />
                 {showCompare && <td>{formatSignedMm(orig!.totals.residual)}</td>}
                 {showCompare && <td />}
-                <td>{t.compatible ? '\u25CF Totals compatible' : '\u25B2 Totals differ'}</td>
               </tr>
             </tfoot>
           </table>
         </div>
+        <p className="wb-note" data-testid="totals-status">{t.compatible ? '\u25CF Totals compatible' : '\u25B2 Totals differ'}. {'\u25B2'} marks an interval outside tolerance.</p>
         <div className="wb-fields">
           <label className="wb-field">
             <span>Tolerance (mm)</span>

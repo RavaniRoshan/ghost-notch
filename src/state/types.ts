@@ -93,6 +93,7 @@ export type Action =
   // navigation and lifecycle
   | { type: 'NAVIGATE'; screen: Screen }
   | { type: 'LOAD_SAMPLE' }
+  | { type: 'LOAD_CASE'; caseId: 'signature' | 'ease' | 'totalMismatch' }
   | { type: 'START_IMPORT' }
   | { type: 'START_OVER' }
   | { type: 'DISMISS_ERROR' }
