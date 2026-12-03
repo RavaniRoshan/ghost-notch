@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:12,000
+Both seams are 180 millimeters. Pin this cloak at the shoulder and one mark lands 12 millimeters late.
+
+2
+00:00:12,000 --> 00:00:30,000
+Ghost Notch walks the second piece along the first and stops at the first mismatch. The table shows why: plus 12 here, minus 12 there. The totals agree and hide it.
+
+3
+00:00:30,000 --> 00:00:42,000
+It says which mark, how far, and from where. You set the ease you meant. If you have not, it only reports an observation.
+
+4
+00:00:42,000 --> 00:01:00,000
+Move the collar mark 12 millimeters toward center back. Both intervals go to zero. Totals and curve stay the same. Try 80 and it changes. Undo brings the original back.
+
+5
+00:01:00,000 --> 00:01:15,000
+Print the correction at actual size. The bar is 50 millimeters. Check it with a ruler.
+
+6
+00:01:15,000 --> 00:01:27,000
+Line up the two reference marks, and mark the new notch.
+
+7
+00:01:27,000 --> 00:01:45,000
+Use your own pattern. Load two flat scans, set the scale from a known distance, trace the line, and mark the notch. The result is an estimate, and it says so.
+
+8
+00:01:45,000 --> 00:01:52,000
+On a fresh pair drawn from known lengths, the estimate was minus 6 and plus 6 millimeters. The drawing says minus 6 and plus 6.
+
+9
+00:01:52,000 --> 00:02:04,000
+We began with a Kiro spec and twelve correctness properties. The geometry hook is configured. Here we ran its tests directly. Kiro did not fire it.
+
+10
+00:02:04,000 --> 00:02:15,000
+Check your pattern before you cut. Ghost Notch.

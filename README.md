@@ -1,4 +1,4 @@
-# Ghost Notch
+﻿# Ghost Notch
 
 Two pattern pieces are sewn along a seam. Their notches should meet. Ghost Notch walks one piece along the other, shows where the first notch fails to meet by how many millimetres, proposes one notch move, and prints a correction slip at actual size.
 
@@ -73,6 +73,10 @@ git -C ../ghost-notch-pages push origin gh-pages
 ```
 
 Then set Pages to serve the `gh-pages` branch root. The app is at `https://<user>.github.io/<repo>/`. After publishing, open it and check that the sample scans download and the licence link works.
+
+## Judging materials
+
+In [submission/](submission/): [Devpost draft](submission/devpost-draft.md), [Built with Kiro](submission/built-with-kiro.md), [demo script](submission/demo-script.md) with [captions](submission/captions.srt), [physical shot list](submission/shot-list.md), [submission checklist](submission/submission-checklist.md) and the [thumbnail](submission/thumbnail.png). Test results and screenshots: [evidence/verification-report.md](evidence/verification-report.md). Lines starting OWNER: are actions only the owner can do.
 
 ## Licence
 

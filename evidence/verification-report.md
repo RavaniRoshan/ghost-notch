@@ -1,4 +1,4 @@
-# Ghost Notch independent verification report (fix-1)
+﻿# Ghost Notch independent verification report (fix-1)
 
 Revision under test: `main` at tag `fix-1` (d34d121). The first round was on `integration-v1` (05b9b39); its three defects were handed to the integrator.
 Verifier did not build the app. Environment: Windows, Node 24, Chromium via Playwright 1.65.2, production build on 127.0.0.1:4173.
@@ -115,7 +115,7 @@ Not covered: a PDF of the user-import slip (patch mode, `print-limit`, `transfer
 
 ## Gate 7: Delivery (PASS)
 
-Commands from `c:\Users\shiva\.kiro\crew\workspace\ghost-notch`; output in `evidence/verification/raw/`.
+Commands run from the repo root; output in `evidence/verification/raw/`.
 
 | Command | Result |
 |---|---|
