@@ -1,0 +1,84 @@
+/* Workbench screen. Prefix wb-. Colours come from shared tokens only. */
+.wb {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  max-width: 1400px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'head' 'readout' 'stage' 'intervals' 'correct' 'setup';
+}
+.wb-head { grid-area: head; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.wb-title { margin: 0; font-size: 1.05rem; letter-spacing: 0.04em; }
+.wb-head-actions { display: flex; gap: 6px; }
+.wb-head-actions button { min-height: 36px; padding: 0 10px; font-size: 0.85rem; }
+.wb-alert { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 12px; border: 2px solid var(--gn-thread); border-radius: var(--gn-radius); background: var(--gn-panel); }
+
+/* Readout: the first thing seen. Totals, verdict, the mismatch sentence and the Walk button. */
+.wb-readout { grid-area: readout; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; padding: 8px 10px; background: var(--gn-panel); border: 1px solid var(--gn-panel-edge); border-radius: var(--gn-radius); }
+.wb-totals { grid-column: 1 / -1; display: flex; gap: 8px; }
+.wb-total { flex: 1; display: flex; flex-direction: column; background: var(--gn-mat); border-radius: 6px; padding: 4px 8px; }
+.wb-total-name { font-size: 0.72rem; color: var(--gn-text-dim); }
+.wb-total strong { font-size: 1.25rem; font-family: var(--gn-mono); }
+.wb-verdict { margin: 0; font-weight: 700; align-self: center; }
+.wb-verdict[data-verdict='mismatch'] { color: #ffb3bf; }
+.wb-verdict[data-verdict='match'] { color: var(--gn-ok); }
+.wb-mismatch { grid-column: 1 / -1; margin: 0; font-size: 0.95rem; border-left: 4px solid var(--gn-thread); padding-left: 8px; }
+.wb-walk { grid-column: 2; grid-row: 2; justify-self: end; font-size: 1rem; }
+.wb-note { margin: 0; font-size: 0.85rem; color: var(--gn-text-dim); grid-column: 1 / -1; }
+
+/* Stage: the pattern fills the width. */
+.wb-stage { grid-area: stage; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wb-figure { margin: 0; }
+.wb-canvas { position: relative; width: 100%; max-height: 62vh; background: var(--gn-mat); border: 1px solid var(--gn-mat-grid-strong); border-radius: var(--gn-radius); overflow: hidden; }
+.wb-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wb-lbl { position: absolute; transform: translate(-50%, -140%); font-size: 0.7rem; line-height: 1; padding: 2px 4px; border-radius: 4px; background: rgba(27, 47, 42, 0.85); color: var(--gn-text); white-space: nowrap; pointer-events: none; }
+.wb-lbl-ref { transform: translate(-50%, 90%); }
+.wb-lbl-dim { transform: translate(-50%, -160%); background: var(--gn-thread); color: #fff; font-weight: 700; font-size: 0.8rem; }
+.wb-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 0.75rem; color: var(--gn-text-dim); margin-top: 4px; }
+.wb-legend svg { vertical-align: middle; }
+.wb-mark-pending { opacity: 0.8; }
+.wb-transport { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.wb-transport button { min-height: 40px; }
+.wb-check { display: inline-flex; gap: 6px; align-items: center; min-height: var(--gn-tap); }
+.wb-check input { width: 20px; height: 20px; }
+.wb-scrub { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+.wb-scrub-name { font-size: 0.85rem; }
+.wb-scrub input[type='range'] { width: 100%; min-height: var(--gn-tap); accent-color: var(--gn-thread); }
+.wb-scrub output { font-family: var(--gn-mono); min-width: 6ch; text-align: right; }
+.wb-stop { margin: 0; padding: 6px 10px; border: 1px solid var(--gn-thread); border-radius: var(--gn-radius); background: var(--gn-panel); }
+
+.wb-panel { background: var(--gn-panel); border: 1px solid var(--gn-panel-edge); border-radius: var(--gn-radius); padding: 10px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.wb-intervals { grid-area: intervals; }
+.wb-correct { grid-area: correct; }
+.wb-setup { grid-area: setup; }
+.wb-h2 { margin: 0; font-size: 1rem; }
+.wb-hide { border-left: 4px solid var(--gn-thread); padding-left: 8px; color: var(--gn-text); }
+.wb-table-wrap { overflow-x: auto; }
+.wb-table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.wb-table th, .wb-table td { padding: 4px 6px; text-align: right; border-bottom: 1px solid var(--gn-panel-edge); white-space: nowrap; }
+.wb-table th:first-child, .wb-table th[scope='row'] { text-align: left; }
+.wb-table thead th { font-weight: 600; font-size: 0.75rem; color: var(--gn-text-dim); }
+.wb-table tr[data-out='true'] td:nth-child(5), .wb-table tr[data-out='true'] td:nth-child(6) { color: #ffb3bf; font-weight: 700; }
+.wb-num { width: 6.5em; min-height: 36px; padding: 0 6px; background: var(--gn-mat); color: var(--gn-text); border: 1px solid var(--gn-panel-edge); border-radius: 6px; font-family: var(--gn-mono); }
+.wb-fields { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-end; }
+.wb-field { display: flex; flex-direction: column; gap: 2px; font-size: 0.8rem; }
+.wb-field select { min-height: 40px; background: var(--gn-mat); color: var(--gn-text); border: 1px solid var(--gn-panel-edge); border-radius: 6px; }
+.wb-buttons { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.wb-suggest, .wb-refusal p { margin: 0; }
+.wb-refusal { display: grid; gap: 4px; border-left: 4px solid var(--gn-thread); padding-left: 8px; }
+
+/* Wide screens: the pattern on the left, readout and controls on the right. */
+@media (min-width: 900px) {
+  .wb { grid-template-columns: minmax(0, 1.5fr) minmax(360px, 1fr); grid-template-areas: 'head head' 'stage readout' 'stage intervals' 'stage correct' 'stage setup'; align-items: start; }
+  .wb-canvas { max-height: 70vh; }
+  .wb-total strong { font-size: 1.5rem; }
+}
+/* Short screens: keep the readout on one screen. */
+@media (max-height: 800px) and (min-width: 900px) {
+  .wb-head { gap: 4px; }
+  .wb-readout { padding: 6px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb * { transition: none !important; }
+}
