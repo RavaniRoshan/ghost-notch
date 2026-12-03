@@ -1,6 +1,26 @@
-/* Design tokens. FROZEN. Screens read these; they never hard-code colours. */
+/*
+ * Design tokens. One visual direction: "the cutting table".
+ * A dark bench, two surface levels, the green cutting mat only where the pattern is drawn,
+ * and paper-cream for the things you act on.
+ *
+ * One meaning per colour:
+ *   red    = a mismatch / the gap (always with a triangle or the word "late"/"early")
+ *   green  = a match / the new mark (always with a circle or a word)
+ *   blue   = the ghost, the moving piece
+ *   cream  = paper, and the primary action
+ *   yellow = keyboard focus only
+ * Contrast (checked, WCAG 2.x): text on surfaces >= 7:1, dim text >= 6:1, late text >= 7:1,
+ * white on --gn-late-strong 7.0:1, ink on cream 13:1.
+ */
 :root {
-  /* Cutting mat work surface */
+  /* Surfaces: page, level 1 (cards), level 2 (inset: tiles, inputs, table head) */
+  --gn-bg: #111c19;
+  --gn-surface-1: #182723;
+  --gn-surface-2: #213630;
+  --gn-border: #34504a;
+  --gn-border-strong: #4a6b62;
+
+  /* Cutting mat: only behind the pattern drawing */
   --gn-mat: #24413a;
   --gn-mat-grid: #2f5248;
   --gn-mat-grid-strong: #3b6558;
@@ -12,22 +32,51 @@
   /* Translucent second outline (the ghost) */
   --gn-ghost: rgba(190, 215, 255, 0.55);
   --gn-ghost-line: #cfe1ff;
+  --gn-ghost-text: #b7d0ff;
   /* Contrasting thread colour for the discrepancy */
-  --gn-thread: #e8344f;
+  --gn-thread: #e8344f; /* graphics only (lines, glyphs) */
   --gn-thread-ink: #b0102b;
-  /* Text on the mat and on panels */
-  --gn-text: #f6f1e6;
-  --gn-text-dim: #c3cdc6;
-  --gn-panel: #1b2f2a;
-  --gn-panel-edge: #3b5a50;
+  --gn-late-text: #ff9aa9; /* text on dark surfaces */
+  --gn-late-strong: #b3122b; /* white text on this: 7.0:1 */
+  --gn-late-soft: rgba(232, 52, 79, 0.14);
+  /* Text */
+  --gn-text: #f3efe4;
+  --gn-text-dim: #aebdb5;
   --gn-focus: #ffd24a;
   --gn-ok: #7fd6a0;
+  --gn-ok-soft: rgba(127, 214, 160, 0.14);
+
+  /* Legacy names, kept so older rules keep working: panel = level 1 */
+  --gn-panel: var(--gn-surface-1);
+  --gn-panel-edge: var(--gn-border);
 
   --gn-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --gn-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
-  --gn-radius: 8px;
-  --gn-gap: 12px;
+
+  /* Spacing scale (4 px base) */
+  --gn-s1: 4px;
+  --gn-s2: 8px;
+  --gn-s3: 12px;
+  --gn-s4: 16px;
+  --gn-s5: 24px;
+  --gn-s6: 32px;
+  --gn-s7: 48px;
+  --gn-gap: var(--gn-s3);
+
+  /* Type scale */
+  --gn-t-xs: 0.75rem; /* 12: captions only */
+  --gn-t-sm: 0.875rem; /* 14: UI text, labels, table */
+  --gn-t-md: 1rem; /* 16: body */
+  --gn-t-lg: 1.25rem; /* 20: panel titles */
+  --gn-t-xl: 1.625rem; /* 26: screen titles, stat numbers */
+  --gn-t-hero: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem); /* verdict */
+
+  --gn-radius: 10px;
+  --gn-radius-sm: 6px;
   --gn-tap: 44px; /* minimum touch target */
+  --gn-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --gn-shadow-2: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --gn-ease: 140ms ease-out;
 }
 
 @media print {

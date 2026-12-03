@@ -1,4 +1,4 @@
-/* Global reset and app shell. FROZEN. Screens add their own CSS under their prefix: wb-, im-, pr-. */
+/* Global reset, base controls and app shell. Screens add their own CSS under their prefix: wb-, im-, pr-. */
 *,
 *::before,
 *::after {
@@ -12,12 +12,36 @@ body,
   min-height: 100%;
 }
 
-body {
-  background: var(--gn-mat);
-  color: var(--gn-text);
-  font: 16px/1.4 var(--gn-font);
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
 }
 
+body {
+  background: var(--gn-bg);
+  color: var(--gn-text);
+  font: var(--gn-t-md) / 1.5 var(--gn-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--gn-text);
+  text-underline-offset: 3px;
+}
+
+/* ---------- Controls ---------- */
 button,
 input,
 select,
@@ -28,24 +52,127 @@ textarea {
 button {
   min-height: var(--gn-tap);
   min-width: var(--gn-tap);
-  padding: 0 14px;
-  border: 1px solid var(--gn-panel-edge);
+  padding: 0 var(--gn-s4);
+  border: 1px solid var(--gn-border-strong);
   border-radius: var(--gn-radius);
-  background: var(--gn-panel);
+  background: var(--gn-surface-2);
   color: var(--gn-text);
+  font-size: var(--gn-t-sm);
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color var(--gn-ease), border-color var(--gn-ease);
+}
+
+button:hover:not(:disabled) {
+  background: #2a443d;
+  border-color: #6a8d82;
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
+button[aria-pressed='true'],
+button[aria-checked='true'] {
+  background: #2e4d45;
+  border-color: var(--gn-text);
+  box-shadow: inset 0 0 0 1px var(--gn-text);
+}
+
+/* Primary action: paper cream with ink text (13:1). Red is kept for mismatches only. */
 button.gn-primary {
-  background: var(--gn-thread);
-  border-color: var(--gn-thread);
-  color: #fff;
+  background: var(--gn-paper);
+  border-color: var(--gn-paper);
+  color: var(--gn-ink);
   font-weight: 700;
+  font-size: var(--gn-t-md);
+}
+
+button.gn-primary:hover:not(:disabled) {
+  background: #fff7e6;
+  border-color: #fff7e6;
+}
+
+button.gn-primary:disabled {
+  opacity: 0.4;
+}
+
+/* Quiet: a tertiary action with no box until hovered */
+button.gn-quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--gn-text-dim);
+}
+
+button.gn-quiet:hover:not(:disabled) {
+  background: var(--gn-surface-2);
+  border-color: var(--gn-border);
+  color: var(--gn-text);
+}
+
+input[type='text'],
+input[type='number'],
+select {
+  min-height: var(--gn-tap);
+  padding: 0 var(--gn-s3);
+  background: var(--gn-surface-2);
+  color: var(--gn-text);
+  border: 1px solid var(--gn-border-strong);
+  border-radius: var(--gn-radius-sm);
+  max-width: 100%;
+}
+
+input[type='number'] {
+  font-variant-numeric: tabular-nums;
+}
+
+select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23f3efe4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+input[type='text']:hover,
+input[type='number']:hover,
+select:hover {
+  border-color: #6a8d82;
+}
+
+input[aria-invalid='true'] {
+  border-color: var(--gn-late-text);
+}
+
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'] {
+  accent-color: var(--gn-paper);
+}
+
+/* File input: the button part looks like the other buttons */
+input[type='file'] {
+  max-width: 100%;
+  color: var(--gn-text-dim);
+  font-size: var(--gn-t-sm);
+}
+
+input[type='file']::file-selector-button {
+  min-height: var(--gn-tap);
+  margin-right: var(--gn-s3);
+  padding: 0 var(--gn-s4);
+  border: 1px solid var(--gn-paper);
+  border-radius: var(--gn-radius);
+  background: var(--gn-paper);
+  color: var(--gn-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+fieldset {
+  min-width: 0;
 }
 
 :focus-visible {
@@ -53,10 +180,103 @@ button.gn-primary {
   outline-offset: 2px;
 }
 
+/* ---------- App shell ---------- */
 .gn-app {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+
+.gn-appbar {
+  background: var(--gn-surface-1);
+  border-bottom: 1px solid var(--gn-border);
+}
+
+.gn-appbar-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gn-s4);
+  max-width: 1440px;
+  min-height: 56px;
+  margin: 0 auto;
+  padding: var(--gn-s2) var(--gn-s4);
+}
+
+.gn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--gn-t-lg);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.gn-brand svg {
+  display: block;
+}
+
+.gn-steps {
+  display: flex;
+  gap: var(--gn-s1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gn-step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gn-s2);
+  min-height: 36px;
+  padding: 0 var(--gn-s3) 0 var(--gn-s2);
+  border-radius: 999px;
+  color: var(--gn-text-dim);
+  font-size: var(--gn-t-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gn-step-n {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: var(--gn-t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.gn-step[aria-current='step'] {
+  background: var(--gn-surface-2);
+  color: var(--gn-text);
+}
+
+.gn-step[aria-current='step'] .gn-step-n {
+  background: var(--gn-paper);
+  border-color: var(--gn-paper);
+  color: var(--gn-ink);
+}
+
+@media (max-width: 640px) {
+  .gn-appbar-in {
+    padding: var(--gn-s2) var(--gn-s3);
+    gap: var(--gn-s2);
+  }
+  .gn-brand {
+    font-size: var(--gn-t-md);
+  }
+  .gn-step {
+    padding: 0 var(--gn-s1);
+  }
+  .gn-step:not([aria-current='step']) .gn-step-l {
+    display: none;
+  }
+  .gn-step[aria-current='step'] {
+    padding: 0 var(--gn-s3) 0 var(--gn-s1);
+  }
 }
 
 .gn-main {
@@ -64,8 +284,9 @@ button.gn-primary {
 }
 
 .gn-footer {
-  padding: 8px 12px;
-  font-size: 0.8rem;
+  padding: var(--gn-s4) var(--gn-s3);
+  border-top: 1px solid var(--gn-border);
+  font-size: var(--gn-t-sm);
   color: var(--gn-text-dim);
   text-align: center;
 }
@@ -91,6 +312,15 @@ button.gn-primary {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* The in-app "Reduce motion" checkbox: same effect as the system setting. */
+.gn-app[data-reduced='true'] *,
+.gn-app[data-reduced='true'] *::before,
+.gn-app[data-reduced='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
 }
 
 @media print {
