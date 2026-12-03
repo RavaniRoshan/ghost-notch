@@ -1,0 +1,43 @@
+{
+ "residual-0": {
+  "left": 1093.53125,
+  "right": 1170.78125,
+  "insideViewport": true,
+  "visible": true,
+  "inScrollingAncestor": false,
+  "text": "+12.0 mm"
+ },
+ "residual-1": {
+  "left": 1093.53125,
+  "right": 1170.78125,
+  "insideViewport": true,
+  "visible": true,
+  "inScrollingAncestor": false,
+  "text": "−12.0 mm"
+ },
+ "offset-0": {
+  "left": 1170.78125,
+  "right": 1260.984375,
+  "insideViewport": true,
+  "visible": true,
+  "inScrollingAncestor": false,
+  "text": "+12.0 mm"
+ },
+ "offset-1": {
+  "left": 1170.78125,
+  "right": 1260.984375,
+  "insideViewport": true,
+  "visible": true,
+  "inScrollingAncestor": false,
+  "text": "0.0 mm"
+ },
+ "total-residual": {
+  "left": 1093.53125,
+  "right": 1170.78125,
+  "insideViewport": true,
+  "visible": true,
+  "inScrollingAncestor": false,
+  "text": "0.0 mm"
+ },
+ "pageScrollsHorizontally": false
+}

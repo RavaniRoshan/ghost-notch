@@ -1,7 +1,7 @@
 import { test, expect, type Page, type BrowserContext } from '@playwright/test';
-import { writeFileSync, mkdirSync, renameSync } from 'node:fs';
+import { mkdirSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
-import { openApp, rows, txt, record, shot, truth, VER, SHOTS } from './helpers';
+import { openApp, rows, txt, record, shot, VER, SHOTS } from './helpers';
 
 const consoleErrors: string[] = [];
 function watch(page: Page, label: string) {
@@ -175,80 +175,6 @@ test('Gate 6 reduced motion: static result, no animation', async ({ browser }) =
   expect(anim).toBe(0);
   await shot(page, 'reduced-motion-result');
   await ctx.close();
-});
-
-test('Gate 6 invalid input and recovery on the import screen', async ({ page }) => {
-  watch(page, 'invalid');
-  await page.setViewportSize({ width: 1600, height: 1200 });
-  await openApp(page);
-  await page.getByTestId('check-my-pattern').click();
-  const bad = join(VER, 'scans', 'not-an-image.pdf');
-  writeFileSync(bad, '%PDF-1.4 fake');
-  const err = async () => (await page.getByTestId('import-error').count()) ? { text: (await page.getByTestId('import-error').innerText()).replace(/\s+/g, ' '), code: await page.getByTestId('import-error').getAttribute('data-code') } : null;
-  const seen: Record<string, unknown> = {};
-  // unsupported file
-  await page.getByTestId('import-file-a').setInputFiles(bad);
-  await page.waitForTimeout(400);
-  seen.unsupported = await err();
-  expect(seen.unsupported).not.toBeNull();
-  // corrupt png
-  const fake = join(VER, 'scans', 'corrupt.png');
-  writeFileSync(fake, 'not really a png');
-  await page.getByTestId('import-file-a').setInputFiles(fake);
-  await page.waitForTimeout(400);
-  seen.corrupt = await err();
-  // recovery: a good file clears the error
-  const t = truth.images['P4'];
-  await page.getByTestId('import-file-a').setInputFiles(join(VER, 'scans', t.file));
-  const img = page.getByAltText(/Scan of/).first();
-  await img.waitFor();
-  await page.waitForTimeout(400);
-  seen.afterGoodFile = await err();
-  const click = async (p: { x: number; y: number }) => {
-    const b = (await img.boundingBox())!;
-    await page.mouse.click(b.x + (p.x / t.sizePx[0]) * b.width, b.y + (p.y / t.sizePx[1]) * b.height);
-    await page.waitForTimeout(80);
-  };
-  // missing scale: trace without a scale, then ask to open
-  await page.getByTestId('tool-trace-a').click();
-  await click(t.tracePx[0]);
-  await click(t.tracePx[0]); // same point twice: zero-length segment
-  seen.zeroLength = await err();
-  // out of bounds: click on the stage outside the image
-  await page.getByTestId('tool-scale-a').click();
-  const b = (await img.boundingBox())!;
-  const stage = (await page.getByTestId('trace-canvas-a').boundingBox())!;
-  const outX = Math.min(stage.x + stage.width - 3, b.x + b.width + 6);
-  await page.mouse.click(outX > b.x + b.width ? outX : stage.x + 2, stage.y + 2);
-  seen.outOfBounds = await err();
-  // only one trace point, open workbench: not possible / explained
-  await page.getByTestId('import-open-workbench').click({ trial: true }).catch(() => undefined);
-  seen.checklist = (await page.getByTestId('import-checklist').innerText()).replace(/\s+/g, ' ');
-  seen.openDisabled = await page.getByTestId('import-open-workbench').isDisabled();
-  // scale missing: notch placement before scale
-  await page.getByTestId('place-notch-a').click();
-  await click(t.notchPx);
-  seen.notchBeforeScaleOrTooFar = await err();
-  // zero distance scale, then recover with the right one
-  await page.getByTestId('tool-scale-a').click();
-  await click(t.scalePx.a);
-  await click(t.scalePx.a);
-  seen.coincidentScale = await err();
-  await page.getByTestId('scale-mm-a').fill('0');
-  seen.zeroMm = await err();
-  await click(t.scalePx.b);
-  await page.getByTestId('scale-mm-a').fill('150');
-  seen.afterRecoveryScale = await err();
-  record('invalid-input', seen);
-  await shot(page, 'import-errors');
-  // recovery check: undo trace point works, start over resets
-  await page.getByTestId('trace-undo').click();
-  await page.getByTestId('import-start-over').click();
-  expect(await page.getByAltText(/Scan of/).count()).toBe(0);
-  // tilted notice + estimate label present
-  await expect(page.getByTestId('tilted-notice')).toBeVisible();
-  await expect(page.getByTestId('estimate-label').first()).toBeVisible();
-  for (const k of ['unsupported']) expect(seen[k]).toBeTruthy();
 });
 
 test('Gate 6 video: cloak walk to correction', async ({ browser }) => {

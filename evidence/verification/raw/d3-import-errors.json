@@ -1,0 +1,19 @@
+{
+ "initialScaleError": null,
+ "initialReason": "Not ready yet: Reference piece has no image.",
+ "unsupported": "\"not-an-image.pdf\" is not a JPG or PNG image (it is application/pdf). Choose a .jpg or .png flat scan or digital crop of the piece. PDFs, GIFs and WebP files are not supported. Dismiss",
+ "corrupt": "\"corrupt.png\" could not be read as an image. The file may be damaged. Export it again as a JPG or PNG and choose it again. Dismiss",
+ "afterGoodFile": null,
+ "outOfBounds": "That point is outside the image. Click or nudge inside the picture (0 to 696 px across, 0 to 701 px down). Dismiss",
+ "mmOnly": "The scale is not set: two scale points are needed. Choose \"Set scale\", click two points of a known distance (a ruler or printed scale bar), then type that distance.",
+ "onePoint": "The scale is not set: two scale points are needed. Choose \"Set scale\", click two points of a known distance (a ruler or printed scale bar), then type that distance.",
+ "validScale": null,
+ "zeroMm": "The known distance must be a number above 0 mm. Type the real distance in millimetres, above 0.",
+ "negMm": "The known distance must be a number above 0 mm. Type the real distance in millimetres, above 0.",
+ "reasonWithBadScale": "Not ready yet: Reference piece: The known distance must be a number above 0 mm.",
+ "notchBeforeTrace": "Reference piece needs more trace points (0 so far). Choose \"Trace line\" and click at least 2 points along the stitching line (more for a curve). Dismiss",
+ "oneTracePoint": "Not ready yet: Reference piece needs more trace points (1 so far).",
+ "notchFar": "That spot is 120.2 mm from the traced line. A notch must sit on the line (within 3 mm). Click closer to the traced line, or extend the trace to reach the notch. Dismiss",
+ "notchAtEnd": "That spot is at an end of the line, not inside it. A matching notch is an internal mark. Click a point between the two ends of the traced line. Dismiss",
+ "reasonSecondPiece": "Not ready yet: Second piece has no image."
+}

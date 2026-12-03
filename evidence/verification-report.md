@@ -1,135 +1,152 @@
-# Ghost Notch independent verification report
+# Ghost Notch independent verification report (fix-1)
 
-Verifier did not build the app. Revision under test: `main` at tag `integration-v1` (05b9b39). Windows, Node 24, Chromium via Playwright 1.65.2, production build served by `vite preview` on 127.0.0.1:4173.
-Only `e2e/**` and `evidence/verification*` were written. No app code, package file or config was changed.
+Revision under test: `main` at tag `fix-1` (d34d121). The first round was on `integration-v1` (05b9b39); its three defects were handed to the integrator.
+Verifier did not build the app. Environment: Windows, Node 24, Chromium via Playwright 1.65.2, production build on 127.0.0.1:4173.
+Written by the verifier: `e2e/**`, `evidence/verification-report.md`, `evidence/verification/**`. No app code, package file or config was changed.
 
 ## Verdicts
 
 | Gate | Verdict | One line |
 |---|---|---|
 | 1 Signature case | PASS | 180/180, +12/-12, apply gives 0/0, mark 80 gives +8/-8, undo restores. |
-| 2 Discretion | PASS | Declared ease zeroes the residual, clearing intent flips the verdict, a total mismatch is refused. UI has no +6 variant: see note. |
-| 3 Transformations | PASS | Resize, rotation, two resolutions, reversal and label remap all agree with hand numbers. |
-| 4 Independent import | PASS | Own pair of scans, two resolution combinations, fresh contexts. Error under 0.05 mm (display rounding), asserted 0.5 mm. |
-| 5 Print | PASS | Real PDFs, A4 and Letter. Bar 141.68 pt vs 141.732 pt. Old mark 84.0 mm, new 72.0 mm, manual 80 changes the export. Physical ruler pending. |
-| 6 User interface | PASS with defects | Every listed step exercised, 0 console errors. 3 defects (D1 to D3) and one sub-case not reachable by UI (zero-length segment). |
-| 7 Delivery | PASS | Clean `npm ci`, typecheck, 146 unit tests, 24 e2e tests, production build. |
+| 2 Discretion | PASS | The brief's exact +6 case now runs in the UI through the Example picker. Clearing ease changes the verdict. Collar too long cannot be fixed by a notch move. |
+| 3 Transformations | PASS | Resize, rotation, two resolutions, reversal and label remap match hand numbers. |
+| 4 Independent import | PASS | Own scan pair, two resolution combinations, fresh contexts. Error under 0.05 mm; asserted 0.5 mm. |
+| 5 Print | PASS | Real A4 and Letter PDFs. Bar 141.680 pt vs 141.732 pt. Marks 84.00 and 72.00 mm. A manual 80 changes the export. Physical ruler pending. |
+| 6 User interface | PASS | D1, D2 and D3 are fixed. 0 console errors. One sub-case (zero-length segment) is not reachable by clicking. |
+| 7 Delivery | PASS | Clean `npm ci`, typecheck, 159 unit tests, 29 e2e tests, production build. |
 
-Defects: 3 (none blocking, none changes a measured number).
+Open defects: 0. Observations that are not defects: see the end of the defect list.
+
+## Old defects: judgement
+
+| # | Defect (first round) | Status | Evidence |
+|---|---|---|---|
+| D1 | Interval table cut off the residual and offset columns at 1280 and 1366 | FIXED | `e2e/fix1.spec.ts` "D1" at 360x740, 1280x720, 1366x768. At every width the four cells residual-0/1 and offset-0/1 are visible, inside the viewport, have no horizontally scrolling ancestor, and the page does not scroll sideways. Example at 360: residual-0 `+12.0 mm`, offset-0 `+12.0 mm`. Under 600 px each interval is a small card. Screenshots `screenshots/d1-interval-table-{360,1280,1366}.png`, raw `raw/d1-*.json`. |
+| D2 | Opening frame hid the gap; "Center back" cut off at 360 | FIXED | "D2" specs at the same three sizes. On open the playhead reads 72.0 mm, the dimension line and tag "12.0 mm late" are visible, reference, old and new mark glyphs exist, and the labels Center back, Front, Shoulder and "12.0 mm late" are all inside the figure box. Walk the seam still restarts from 0 (playhead not at 72.0 150 ms after the click). `screenshots/d2-opening-frame-*.png`, `raw/d2-*.json`. |
+| D3 | Scale errors only on Open; Open enabled while incomplete | FIXED | "D3" spec. Nothing is shown before the user acts. A distance typed with no points, one point, 0 mm and -5 mm each show an inline `scale-error-a` with the fix. `aria-invalid="true"` is set on the distance field. "Open in workbench" is disabled throughout with `open-disabled-reason`, for example "Not ready yet: Reference piece needs more trace points (1 so far)." and "Not ready yet: Second piece has no image." After finishing both pieces and ticking the start-landmark box it becomes enabled; the workbench then reads residuals within 0.5 mm of -6/+6. `raw/d3-import-errors.json`, `screenshots/d3-import-errors.png`. |
+
+The three specs that failed by design (`gate6.spec.ts` invalid input, `probe.spec.ts` x2) were replaced. The new D3 test keeps their intent and asserts disabled button, reason text, inline errors and recovery. `probe.spec.ts` was deleted.
 
 ## Gate 1: Signature case (PASS)
 
-Spec: `e2e/gates12.spec.ts` "Gate 1". Oracle: hand numbers from the brief (neckline 72/108, collar 84/96, ease 0, tolerance 2).
+`e2e/gates12.spec.ts`. Oracle: hand numbers from the brief (neckline 72/108, collar 84/96, ease 0, tolerance 2).
 
-| Step | Observed (UI text) | Oracle |
+| Step | Observed | Oracle |
 |---|---|---|
-| Open | totals `180.0 mm` / `180.0 mm`; residuals +12.0 / -12.0; verdict `mismatch`; text "On Collar, the shoulder mark is 12.0 mm late, measured from center back." | same |
-| Apply correction | residuals 0.0 / 0.0, totals 180/180, verdict `match` | 0 / 0 |
+| Open | totals `180.0 mm` / `180.0 mm`, residuals +12.0 / -12.0, verdict `mismatch`, "On Collar, the shoulder mark is 12.0 mm late, measured from center back." | same |
+| Apply correction | 0.0 / 0.0, totals 180/180, `match` | 0 / 0 |
 | Undo | +12.0 / -12.0 | original |
-| Collar mark typed 80 | +8.0 / -8.0, totals 180/180 | 84-80 = 4 less; 80-72 = +8, and 100-108 = -8 |
-| Undo | +12 / -12, field shows 84 | original |
-| Step buttons -1 / +1 +1 | +11/-11 then +13/-13 | hand |
+| Mark typed 80 | +8.0 / -8.0, totals 180/180 | 80-72 = +8, 100-108 = -8 |
+| Undo | +12 / -12, field 84 | original |
 
-Raw: `evidence/verification/raw/gate1.json`. Tolerance: exact (values are rounded to 0.1 mm for display).
+Tolerance: exact at display precision (0.1 mm).
 
-## Gate 2: Discretion (PASS, with a note)
+## Gate 2: Discretion (PASS)
 
-Spec: `e2e/gates12.spec.ts` "Gate 2".
+New: `e2e/fix1.spec.ts` "Gate 2 exact brief case through the example picker". Oracle: collar 186 mm with its mark at 78; neckline marks at 72 and total 180. Intervals: 78 vs 72 gives +6, then 108 vs 108 gives 0.
 
-- Sample, ease +12 declared on the +12 excess: residual 0.0 on that interval (other interval stays -12.0). Ease [+12, -12]: both 0.0, verdict `match`.
-- Same on an independent import: excess -6, declared ease -6 and +6: both residuals within 0.5 mm of zero.
-- Clearing ease: verdict `mismatch`. Unchecking "I confirm this ease is intended": verdict `observation`, Apply correction disabled.
-- True total mismatch through the UI: scan Q imported with ruler declared 165 mm instead of 150 (uniform scale 1.1). Totals 120.0 vs 132.0 (oracle 120 vs 132). Text: "The two seam totals differ by 12.0 mm beyond the declared ease ... Moving a notch cannot fix a different seam length. Leave the paper pattern for review." Apply disabled. Two step-button moves left the moving total at 132.0. Screenshot `screenshots/total-mismatch-refusal.png`.
-- Note: the brief's "+6 excess" case is not reachable from the sample in the UI. Editing ease is an input edit and clears the working copy (CONTRACT section 5), so moving the notch to 78 and then declaring ease resets the notch to 84. I used +12 on the sample and -6 on my import instead. The +6 numbers (CONTRACT F) are covered only by the unit tests, which I did not re-derive.
+| Step | Observed | Expected |
+|---|---|---|
+| Example "ease" loaded | ease field 6; residuals 0.0 / 0.0; totals 180 / 186; verdict `match` | +6 declared on +6 excess gives 0 |
+| Intent box unticked while residuals are 0 | verdict stays `match` | nothing differs, so nothing to flag (CONTRACT section 2) |
+| Ease cleared to 0 | residual +6.0, verdict `mismatch`, Apply disabled with a refusal | verdict changes with the declared intent |
+| Same, intent box unticked | verdict `observation` | intent unconfirmed |
+| Example "collar too long" | totals 180 / 192, residuals +12.0 / 0.0; text "...Moving a notch cannot fix a different seam length..."; Apply disabled | a true total mismatch is refused |
+| Two step-button moves | moving total stays 192.0, residuals become 10.0 / 2.0, Apply still disabled | a notch move cannot change a total |
+
+Earlier specs still pass: sample with +12 declared on the +12 excess; an import with -6 declared on a -6 excess; and a real import with the ruler declared 10% long (totals 120 vs 132, refused). Raw: `raw/g2-*.json`, screenshots `g2-ease-cleared.png`, `g2-collar-too-long.png`, `total-mismatch-refusal.png`.
+Note on the brief's wording "clearing intent changes the verdict": with the ease cleared the verdict goes match to mismatch; unticking the intent box alone changes the verdict only when a difference exists. I read the brief that way and recommend the owner confirm.
 
 ## Gate 3: Transformations (PASS)
 
-Spec: `e2e/gate34.spec.ts`.
-
-- Resize: viewports 360x740, 768x1024, 1366x768, 1920x1080, 500x900. Totals, residuals, offsets and verdict identical to the first reading (sample and import). Raw `resize-sample.json`.
-- Rotation and translation: my scan Q is drawn rotated about 35 degrees and P runs vertically. Both measure 120.0 mm.
-- Two resolutions: pair 1 = P at 4 px/mm with Q at 9 px/mm; pair 2 = P at 6 px/mm with Q at 5 px/mm. Both give totals 120.0/120.0 and residuals -6.0/+6.0. Difference between pairs under 1.0 mm asserted, observed 0.0 at 0.1 mm display precision.
-- Reversal (direction toggle): forward residuals -6.0/+6.0, text "the match mark is 6.0 mm early, measured from start". Reversed: +6.0/-6.0, "6.0 mm late, measured from end". Hand calculation: reversed intervals are End to Match (76-70 = +6) and Match to Start (44-50 = -6). Toggling back restores the original. Raw `reversal.json`.
-- Not done: the UI has no control to reverse each trace separately. The scans themselves differ in direction (P has its start at the last traced point, Q at the first), which exercises the same remap.
+`e2e/gate34.spec.ts`.
+- Resize at 360x740, 768x1024, 1366x768, 1920x1080, 500x900: totals, residuals, offsets and verdict identical, for the sample and an import.
+- Rotation and translation: scan Q is drawn about 35 degrees off axis and P is vertical. Both measure 120.0 mm.
+- Two resolutions: P at 4 px/mm with Q at 9 px/mm, and P at 6 px/mm with Q at 5 px/mm. Both give 120.0/120.0 and -6.0/+6.0. Agreement asserted within 1.0 mm; observed identical at 0.1 mm display precision.
+- Reversal (direction toggle): forward -6.0/+6.0, "6.0 mm early, measured from start". Reversed +6.0/-6.0, "6.0 mm late, measured from end". Hand calculation: End to Match is 76-70 = +6; Match to Start is 44-50 = -6. Toggling back restores it.
+- Not covered: the UI has no separate "reverse this trace" control; the scans already differ in direction (P starts at its last traced point, Q at its first).
 
 ## Gate 4: Independent import (PASS)
 
-Spec: `e2e/gate34.spec.ts`. Generator: `e2e/make-scans.mjs` (Node standard library, written before reading app source, not derived from `public/samples`). Images: `evidence/verification/scans/`.
-
-How the expected result was obtained: each line is defined by segment lengths (mm) and headings. P: 30,30,30,30 mm; Q: 20,35,35,30 mm. Totals 120 mm each. Notch 50 mm from start on P, 44 mm on Q. Residuals by subtraction: 44-50 = -6 and (120-44)-(120-50) = +6. Rulers are exactly 150 mm between tall end ticks. Pixels derive from mm at the stated px/mm. Clicks use coordinates computed from the generator, mapped through the displayed image box. P: vertical, start dot at the last traced end. Q: tilted, start at the first traced end. Ground truth: `scans/truth.json`. Each run used a fresh browser context.
+Generator: `e2e/make-scans.mjs` (Node standard library, written before reading app source, not derived from `public/samples`). Scans and `truth.json`: `evidence/verification/scans/`.
+Expected result: lengths and headings define each line in mm. P: 30,30,30,30 mm; Q: 20,35,35,30 mm; totals 120 mm. Notch 50 mm from the start on P, 44 mm on Q. Residuals by subtraction: 44-50 = -6 and (120-44)-(120-50) = +6. Rulers are exactly 150 mm between tall end ticks. P is vertical with its start dot at the last traced end; Q is tilted with its start at the first traced end. Each run used a fresh browser context; clicks come from computed pixel coordinates.
 
 | Pair | Totals | Residuals | Expected |
 |---|---|---|---|
 | P@4 + Q@9 | 120.0 / 120.0 | -6.0 / +6.0 | 120/120, -6/+6 |
 | P@6 + Q@5 | 120.0 / 120.0 | -6.0 / +6.0 | same |
 
-Estimate label shown; imports start as `observation` until intent is confirmed. Suggestion text mentions a 6 mm move.
-
-Tolerance: click error per point is at most about 0.75 CSS px. Displayed scale was 0.31 to 0.74, so one point is at most 0.75 / (scale x px/mm), 0.18 to 0.55 mm. A loose worst-case bound for a residual (3 chords, both ends) came to 7.3 mm and 3.7 mm (`raw/import-*.json`). That is too loose to be useful, so the test asserts 0.5 mm, a tighter empirical limit. Observed errors are below the 0.05 mm display rounding, so the 0.5 mm limit has margin. Caveat: browsers deliver fractional pointer coordinates here; a real user clicking by hand will do worse, which the "estimate" label covers.
+Tolerance: one click is off by at most about 0.75 CSS px. Displayed scale was 0.31 to 0.74, so one point is off by at most 0.18 to 0.55 mm. A worst-case bound on a residual (3 chords, both ends) comes to 7.3 mm and 3.7 mm, which is too loose to be useful. The test asserts 0.5 mm; observed error is below the 0.05 mm display rounding. Playwright sends fractional pointer coordinates, so a hand-clicking user will be less exact; the app labels such results "Estimate".
 
 ## Gate 5: Print (PASS; physical check pending)
 
-Spec: `e2e/gate5.spec.ts`. PDFs: `evidence/verification/slip-A4.pdf`, `slip-Letter.pdf`, `slip-A4-manual80.pdf`, `original-neckline-A4.pdf`. Made with `page.pdf({preferCSSPageSize: true})` from the print screen after applying the proposed correction, then parsed with pdfjs-dist (operator list with transform tracking).
+`e2e/gate5.spec.ts`. PDFs from `page.pdf({preferCSSPageSize: true})` after applying the proposed correction, parsed with pdfjs (operator list with transform tracking). Files: `evidence/verification/slip-A4.pdf`, `slip-Letter.pdf`, `slip-A4-manual80.pdf`, `original-neckline-A4.pdf`.
 
 | Check | A4 | Letter | Oracle |
 |---|---|---|---|
 | Pages | 1 | 1 | 1 |
-| Page size (pt) | 594.96 x 841.92 | 612 x 792 | 595.28 x 841.89 / 612 x 792 (Chromium rounds) |
-| 50 mm bar width | 141.680 pt | 141.680 pt | 141.732 pt |
+| Page size (pt) | 594.96 x 841.92 | 612 x 792 | 595.28 x 841.89 / 612 x 792 |
+| 50 mm bar | 141.680 pt | 141.680 pt | 141.732 pt |
 | Bar error | -0.019 mm | -0.019 mm | within 0.25 mm asserted |
 | Stitching line in PDF | 179.9998 mm | 179.9998 mm | 180 mm (within 0.5) |
-| Ink outside 10 mm margin | none (only full-page white backgrounds) | none | none |
-| Safe area text clipped (DOM scroll check) | no | no | no |
-| Old mark along line (export geometry) | 84.00 mm | 84.00 mm | 84 mm (0.3 asserted) |
-| New mark along line | 72.00 mm | 72.00 mm | 72 mm |
-| Mark glyph paths in the PDF at those places | found for both | found for both | present |
+| Ink outside 10 mm margin | none (3 full-page white backgrounds only) | none | none |
+| Text clipped in safe area (DOM) | no | no | no |
+| Old mark along the line | 84.00 mm | 84.00 mm | 84 mm (0.3 asserted) |
+| New mark along the line | 72.00 mm | 72.00 mm | 72 mm |
+| Glyph paths found in the PDF at both marks | yes | yes | present |
 
-Rendering tolerance: 0.25 mm for the bar (Chromium lays mm lengths on a 1/64 px grid, about 0.017 mm; README quotes 0.04%), 0.3 mm for mark positions. The observed bar error is 0.019 mm.
-Manual move: typing collar mark 80 and printing puts the new mark at 80.00 mm and the movement text reads "Move the Shoulder mark 4.0 mm toward center back (from 84.0 mm to 80.0 mm ...)", unlike the proposed export (72.00 mm, 12.0 mm). The original neckline printable also measures 141.728 pt.
-Reminder text for "Fit to page" is present on the print screen. Raw: `raw/pdf-*.json`.
-Not covered: the user-import slip (patch mode, `print-limit` and `transfer-instruction` paths) was only looked at as text in the unit tests, not as a PDF.
+Rendering tolerance: 0.25 mm for the bar (Chromium lays mm lengths on a 1/64 px grid, about 0.017 mm); 0.3 mm for mark positions. Observed bar error 0.019 mm.
+Manual move: typing 80 puts the new mark at 80.00 mm, and the text reads "Move the Shoulder mark 4.0 mm toward center back (from 84.0 mm to 80.0 mm ...)"; the proposed export is 72.00 mm and 12.0 mm. The original neckline printable bar is 141.728 pt. The "Fit to page" reminder is present.
+Not covered: a PDF of the user-import slip (patch mode, `print-limit`, `transfer-instruction`).
 
-## Gate 6: User interface (PASS with defects)
+## Gate 6: User interface (PASS)
 
-Specs: `e2e/gate6.spec.ts`, `e2e/probe.spec.ts`.
-
-- First viewport at 360x740 and 1366x768: walk button, both totals, verdict and mismatch text all inside the viewport, no horizontal scroll (import and workbench screens). `raw/first-viewport-*.json`.
-- Walk: the ghost stops at 72.0 mm with the stop text. Pause holds the playhead (no drift over 500 ms). Scrubber by keyboard: Home 0.0, Arrow +1, PageUp +10, Shift+Arrow, End 180.0 mm. Adjust, undo, compare, preview, apply, revert, start over, tolerance edit, swap reference (residuals negate to -12/+12, applied correction cleared) all behave as in CONTRACT.
-- Keyboard-only path: 3 Tab presses to Walk the seam, Enter; 11 Tab presses to Apply correction, Enter gives 0/0; 1 Tab and Enter to Undo restores +12/-12. Visible focus style present (`raw/focus-style.json`).
-- Reduced motion (`prefers-reduced-motion: reduce`): after one click the playhead is at 72.0 mm, the ghost transform is unchanged after 700 ms, `document.getAnimations()` is 0.
-- Invalid input: unsupported PDF ("is not a JPG or PNG image (it is application/pdf)", code `unsupported_file`); corrupt PNG (`unreadable_image`); out-of-bounds click (`out_of_bounds`, names the image size); notch before scale (`missing_scale`); notch 120 mm from the line ("must sit on the line (within 3 mm)"); notch at the end of the line ("at an end of the line, not inside it"); one trace point on Open ("needs more trace points (1 so far)"); scale distance 0 on Open ("must be a number above 0"). A good file clears the error (recovery). Undo point and Start over work. Tilted notice and estimate label shown. Raw `invalid-input.json`, `probe-import*.json`.
-- Production build console: 0 errors, 0 warnings, no failed requests, no HTTP 4xx (`raw/console-errors.json`; covers the gate 6 specs only).
-- Screenshots: `evidence/verification/screenshots/` (workbench at 360 and 1366: open, walked, corrected; print and import screens; reduced motion; import errors; total-mismatch refusal; two 1280x720 mismatch shots). Video: `evidence/verification/cloak-walk-to-correction.webm` (1280x720, walk, preview, apply, print screen).
-- Thumbnail: `mismatch-thumbnail-after-show-results-1280x720.png` shows both 180.0 mm totals, the red "12.0 mm late" tag and the stop text at once. The opening frame (`mismatch-thumbnail-1280x720.png`) shows the totals and text but not the gap (see D2).
-- Not exercised: a zero-length trace segment. The trace points are buttons that take the click, so two clicks on one spot select the point and add nothing. The zero-length path is covered only by the unit tests in `src/import/ops.test.ts`, which I did not review.
+`e2e/gate6.spec.ts`, `e2e/fix1.spec.ts`.
+- First viewport at 360x740 and 1366x768: walk button, both totals, verdict and mismatch text inside the viewport, no horizontal scroll. The thumbnail size 1280x720 also holds.
+- Walk, pause (playhead does not drift), keyboard scrubber (Home 0.0, Arrow +1, PageUp +10, Shift+Arrow, End 180.0 mm), adjust, undo, compare, preview, apply, revert, start over, tolerance edit, swap reference (residuals -12/+12; applied correction cleared) all behave as in CONTRACT.
+- Keyboard-only: 3 Tabs to Walk the seam, 11 Tabs to Apply correction (gives 0/0), 1 Tab to Undo. Focus is visible.
+- Reduced motion: the playhead is at 72.0 mm at once, the ghost does not move for 700 ms, `document.getAnimations()` is 0.
+- Invalid input and recovery (D3 spec): unsupported PDF, corrupt PNG, out-of-bounds click, notch before scale or trace, notch 120 mm from the line ("within 3 mm"), notch at the end of the line ("at an end of the line"), scale 0 and -5, scale with one point, too few trace points, second piece missing. A good file clears the error; completing both pieces enables Open.
+- Production build console: 0 errors, 0 warnings, no failed requests, no HTTP 4xx (`raw/console-errors.json`, `raw/console-errors-fix1.json`).
+- Screenshots in `evidence/verification/screenshots/`; video `evidence/verification/cloak-walk-to-correction.webm` (1280x720, walk, preview, apply, print screen).
+- Thumbnail `screenshots/mismatch-thumbnail-1280x720.png` now reads on the opening frame: both 180.0 mm totals, the red "12.0 mm late" tag on the dimension line, the three mark glyphs, and the readable interval table with +12.0 and -12.0.
+- Not exercised: a zero-length trace segment. Trace points are buttons that take the click, so a second click on one spot selects the point and adds nothing. It is covered only by the app's unit tests, which I did not review.
 
 ## Gate 7: Delivery (PASS)
 
-Commands run from `c:\Users\shiva\.kiro\crew\workspace\ghost-notch`; raw output in `evidence/verification/raw/`.
+Commands from `c:\Users\shiva\.kiro\crew\workspace\ghost-notch`; output in `evidence/verification/raw/`.
 
 | Command | Result |
 |---|---|
-| `npm ci` | installed from the lockfile (log `npm-ci.txt`; npm audit advisories and an install-scripts warning for esbuild, not a failure) |
-| `npm run typecheck` | no errors |
-| `npx vitest run` | 11 files, 146 tests passed |
-| `npm run e2e` | 24 passed (34.8 s, 5 workers) |
-| `npm run build` | `tsc --noEmit` clean; vite built 66 modules; `dist/index.html` 0.40 kB, CSS 12.28 kB, JS 224.81 kB |
+| `npm ci` | installed from the lockfile (`npm-ci.txt`: audit advisories and an esbuild install-scripts warning, not failures) |
+| `npm run typecheck` | no errors (it also compiles `e2e/**`) |
+| `npx vitest run` | 12 files, 159 tests passed |
+| `npm run e2e` | 29 passed (33.3 s, 5 workers) |
+| `npm run build` | `tsc --noEmit` clean; vite built 66 modules; CSS 13.68 kB, JS 227.24 kB |
 
-Limits: e2e runs on Chromium only. `npm run oracle` (Python) was not run by me. The e2e suite is mine, so it adds 24 tests to the 146 unit tests; the e2e count is 24 including two probe tests. Note that the type check also compiles `e2e/**`, so any unused variable in e2e fails the build; I kept it clean.
+Limits: Chromium only. `npm run oracle` (Python) was not run by me. The e2e suite is mine and shares helpers; the same defects can only be found where I looked.
 
 ## Not verifiable in software
 
-- Physical ruler check of the printed 50 mm bar on real A4 and Letter paper: pending, for the maker. PDF coordinates are right, but printer scaling and the browser's "Fit to page" setting are not testable here.
-- Maker review: does the correction slip work on real paper against a real collar.
-- Public URL: no deploy target is configured, so nothing public was checked from a signed-out session.
-- Rendering in Firefox, Safari, and on a real phone.
+- The printed 50 mm bar on real A4 and Letter paper (printer scaling, "Fit to page"): pending, for the maker.
+- Maker review: does the slip work against a real collar on real paper.
+- Public URL: no deploy target is configured, so nothing was checked from a signed-out session.
+- Firefox, Safari, real touch input, a real phone.
 
 ## Defects
 
-1. **Interval table clips the residual and offset columns at 1280x720 and 1366x768.** Steps: open the app at 1280x720. Expected: the residual and cumulative offset columns, the proof that equal totals hide +12/-12, are visible. Actual: the table is 816 px wide inside a 480 px wrapper, so the "Interval residual" column is cut at the right edge ("+'" visible only); it needs a horizontal scroll. Evidence: `screenshots/mismatch-thumbnail-1280x720.png`, `raw/interval-table-clipping-1280.json`. Severity: medium (hurts the 10-second first-look goal; the text above the table still states +12.0 and -12.0). Suspected: `src/workbench/workbench.css` table or readout column width, `src/workbench/index.tsx` table.
-2. **The opening frame does not show the gap, and a label is cut off at 360 px.** Steps: open at 1280x720 or 360x740 without pressing anything. Expected: both marks and a 12 mm dimension line visible. Actual: the ghost sits at its start, the dimension line appears only after Walk or Show results; at 360 px the "Center back" label reads "enter back". Evidence: `screenshots/mismatch-thumbnail-1280x720.png`, `screenshots/workbench-open-360.png`. Severity: low to medium (brief wants a mismatch thumbnail that reads small; the after-Show-results shot does). Suspected: `src/workbench/Figure.tsx` (initial playhead, label placement near the viewBox edge).
-3. **Scale errors are not shown when they happen.** Steps: Check my pattern, load an image, set scale points, type 0 (or -5) mm. Expected: an inline, recoverable message. Actual: the status line stays "Scale: not set" with no reason; the message ("must be a number above 0") appears only after pressing "Open in workbench", and "Open in workbench" is enabled while the checklist lists missing items. Evidence: `raw/probe-import.json`, `raw/probe-import-2.json`. Severity: low. Suspected: `src/import/index.tsx` and `src/import/PiecePanel.tsx` (status-a text, `scale-mm` onChange clears problems).
+Open: none.
+
+1. D1 interval table clipped: FIXED (see above).
+2. D2 opening frame hid the gap, label cut at 360: FIXED.
+3. D3 scale errors late, Open enabled while incomplete: FIXED.
+
+Observations (not defects):
+- After Apply the playhead moves to the end of the seam (no mismatch stop), so the ghost rests at the far end; Walk the seam restarts at 0. Matches the integrator's note.
+- Unticking "I confirm this ease is intended" on a result with zero residuals keeps verdict `match`. Consistent with the contract; see the Gate 2 note.
+- The zero-length segment path is untestable by clicking.
 
 ## Evidence index
 
-`e2e/*.spec.ts`, `e2e/helpers.ts`, `e2e/make-scans.mjs`; `evidence/verification/scans/` (4 PNGs, `truth.json`, two small invalid-input fixtures); `evidence/verification/raw/*.json|txt`; `evidence/verification/screenshots/*.png`; `evidence/verification/*.pdf`; `evidence/verification/cloak-walk-to-correction.webm`.
+`e2e/*.spec.ts`, `e2e/helpers.ts`, `e2e/make-scans.mjs`; `evidence/verification/scans/`; `evidence/verification/raw/`; `evidence/verification/screenshots/`; `evidence/verification/*.pdf`; `evidence/verification/cloak-walk-to-correction.webm`.

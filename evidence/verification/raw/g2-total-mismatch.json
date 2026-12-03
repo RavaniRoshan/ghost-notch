@@ -1,0 +1,28 @@
+{
+ "long": {
+  "ref": 180,
+  "mov": 192,
+  "residual": [
+   12,
+   0
+  ],
+  "offset": [
+   12,
+   12
+  ],
+  "verdict": "mismatch"
+ },
+ "moved": {
+  "ref": 180,
+  "mov": 192,
+  "residual": [
+   10,
+   2
+  ],
+  "offset": [
+   10,
+   12
+  ],
+  "verdict": "mismatch"
+ }
+}
