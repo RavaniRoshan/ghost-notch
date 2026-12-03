@@ -16,7 +16,8 @@
     "e2e": "playwright test",
     "fixtures": "node scripts/gen-fixtures.mjs",
     "oracle": "python scripts/oracle.py",
-    "ownership": "node scripts/check-ownership.mjs"
+    "ownership": "node scripts/check-ownership.mjs",
+    "notices": "node scripts/gen-notices.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
