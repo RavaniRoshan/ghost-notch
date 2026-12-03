@@ -1,0 +1,42 @@
+{
+  "_comment": "Analytic definition of the Ghost Notch demo pieces. Each path starts at (0,0) heading 0 rad (+x, y down). 'line' ops have len (mm). 'arc' ops have len (mm along the arc), r (mm) and turn (+1 clockwise on screen, -1 anticlockwise). Neighbouring ops meet tangentially, so offsets are exact.",
+  "labels": ["Center back", "Shoulder", "Front"],
+  "cutOffsetMm": 10,
+  "pieces": {
+    "neckline": {
+      "name": "Neckline",
+      "ops": [
+        { "type": "arc", "len": 100, "r": 200, "turn": 1 },
+        { "type": "arc", "len": 80, "r": 400, "turn": 1 }
+      ],
+      "notches": [72]
+    },
+    "collar": {
+      "name": "Collar",
+      "ops": [
+        { "type": "line", "len": 30 },
+        { "type": "arc", "len": 60, "r": 70, "turn": 1 },
+        { "type": "arc", "len": 90, "r": 110, "turn": -1 }
+      ],
+      "notches": [84]
+    },
+    "collarEase": {
+      "name": "Collar (ease variant)",
+      "ops": [
+        { "type": "line", "len": 30 },
+        { "type": "arc", "len": 66, "r": 70, "turn": 1 },
+        { "type": "arc", "len": 90, "r": 110, "turn": -1 }
+      ],
+      "notches": [78]
+    },
+    "collarLong": {
+      "name": "Collar (total-length mismatch variant)",
+      "ops": [
+        { "type": "line", "len": 30 },
+        { "type": "arc", "len": 60, "r": 70, "turn": 1 },
+        { "type": "arc", "len": 102, "r": 110, "turn": -1 }
+      ],
+      "notches": [84]
+    }
+  }
+}

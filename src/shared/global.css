@@ -1,0 +1,105 @@
+/* Global reset and app shell. FROZEN. Screens add their own CSS under their prefix: wb-, im-, pr-. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--gn-mat);
+  color: var(--gn-text);
+  font: 16px/1.4 var(--gn-font);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-height: var(--gn-tap);
+  min-width: var(--gn-tap);
+  padding: 0 14px;
+  border: 1px solid var(--gn-panel-edge);
+  border-radius: var(--gn-radius);
+  background: var(--gn-panel);
+  color: var(--gn-text);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.gn-primary {
+  background: var(--gn-thread);
+  border-color: var(--gn-thread);
+  color: #fff;
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gn-focus);
+  outline-offset: 2px;
+}
+
+.gn-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.gn-main {
+  flex: 1;
+}
+
+.gn-footer {
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: var(--gn-text-dim);
+  text-align: center;
+}
+
+.gn-footer a {
+  color: var(--gn-text);
+}
+
+.gn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  .gn-footer,
+  .gn-nav {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

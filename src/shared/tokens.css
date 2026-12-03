@@ -1,0 +1,39 @@
+/* Design tokens. FROZEN. Screens read these; they never hard-code colours. */
+:root {
+  /* Cutting mat work surface */
+  --gn-mat: #24413a;
+  --gn-mat-grid: #2f5248;
+  --gn-mat-grid-strong: #3b6558;
+  /* Warm paper pieces */
+  --gn-paper: #f4ead5;
+  --gn-paper-edge: #d9c8a3;
+  --gn-ink: #2b2118;
+  --gn-ink-soft: #5a4a3a;
+  /* Translucent second outline (the ghost) */
+  --gn-ghost: rgba(190, 215, 255, 0.55);
+  --gn-ghost-line: #cfe1ff;
+  /* Contrasting thread colour for the discrepancy */
+  --gn-thread: #e8344f;
+  --gn-thread-ink: #b0102b;
+  /* Text on the mat and on panels */
+  --gn-text: #f6f1e6;
+  --gn-text-dim: #c3cdc6;
+  --gn-panel: #1b2f2a;
+  --gn-panel-edge: #3b5a50;
+  --gn-focus: #ffd24a;
+  --gn-ok: #7fd6a0;
+
+  --gn-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --gn-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+  --gn-radius: 8px;
+  --gn-gap: 12px;
+  --gn-tap: 44px; /* minimum touch target */
+}
+
+@media print {
+  :root {
+    --gn-ink: #000;
+    --gn-thread: #000;
+    --gn-paper: #fff;
+  }
+}

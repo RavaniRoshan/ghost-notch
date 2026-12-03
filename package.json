@@ -1,0 +1,40 @@
+{
+  "name": "ghost-notch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ghost Notch: check where two pattern pieces' notches meet, then print the fix at actual size.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5170",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:geometry": "vitest run src/geometry src/fixtures",
+    "e2e": "playwright test",
+    "fixtures": "node scripts/gen-fixtures.mjs",
+    "oracle": "python scripts/oracle.py",
+    "ownership": "node scripts/check-ownership.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.7",
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "fast-check": "4.11.0",
+    "jsdom": "31.0.1",
+    "pdfjs-dist": "4.10.38",
+    "typescript": "5.9.3",
+    "vite": "5.4.21",
+    "vitest": "2.1.9"
+  }
+}
