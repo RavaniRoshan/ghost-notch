@@ -1,47 +1,154 @@
-/* Print screen. Prefix pr-. */
+/* Print screen. Prefix pr-. The screen around the slip is themed; the slip itself (.pr-page and inside) is black ink on white and never themed. */
 .pr-screen {
-  padding: 12px;
+  padding: var(--gn-s5) var(--gn-s4);
   display: flex;
   flex-direction: column;
-  gap: var(--gn-gap);
-  max-width: 1100px;
+  gap: var(--gn-s4);
+  max-width: 1320px;
   margin: 0 auto;
 }
 
 .pr-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--gn-s3);
 }
 
 .pr-head h1 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: var(--gn-t-xl);
+}
+
+.pr-lead {
+  margin: var(--gn-s1) 0 0;
+  color: var(--gn-text-dim);
+  max-width: 60ch;
+}
+
+.pr-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gn-s4);
+  align-items: stretch;
+}
+
+.pr-side,
+.pr-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gn-s3);
+  min-width: 0;
+}
+
+@media (min-width: 1240px) {
+  .pr-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--gn-s5);
+  }
+  .pr-side {
+    flex: 0 0 360px;
+  }
+  .pr-main {
+    flex: 1 1 auto;
+  }
+}
+
+/* The three steps */
+.pr-flow {
+  display: grid;
+  gap: var(--gn-s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pr-step;
+}
+
+.pr-flow li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--gn-s3);
+  align-items: center;
+  padding: var(--gn-s3);
+  background: var(--gn-surface-1);
+  border: 1px solid var(--gn-border);
+  border-radius: var(--gn-radius);
+  counter-increment: pr-step;
+}
+
+.pr-flow li::before {
+  content: counter(pr-step);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gn-paper);
+  color: var(--gn-ink);
+  font-weight: 800;
+}
+
+.pr-flow span {
+  font-size: var(--gn-t-sm);
+  color: var(--gn-text-dim);
+}
+
+/* The one instruction that decides whether the slip is true size: a clear callout, not an error bar. */
+.pr-reminder {
+  margin: 0;
+  padding: var(--gn-s3) var(--gn-s4);
+  border: 2px solid var(--gn-paper);
+  border-radius: var(--gn-radius);
+  background: var(--gn-surface-2);
+  font-weight: 600;
 }
 
 .pr-controls {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--gn-gap);
+  flex-direction: column;
+  gap: var(--gn-s3);
 }
 
 .pr-fieldset {
-  border: 1px solid var(--gn-panel-edge);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gn-s2);
+  border: 1px solid var(--gn-border);
   border-radius: var(--gn-radius);
-  background: var(--gn-panel);
-  padding: 4px 12px 8px;
+  background: var(--gn-surface-1);
+  padding: var(--gn-s2) var(--gn-s3) var(--gn-s3);
   margin: 0;
 }
 
+.pr-fieldset legend {
+  padding: 0 var(--gn-s1);
+  font-size: var(--gn-t-sm);
+  font-weight: 600;
+  color: var(--gn-text-dim);
+}
+
+/* Radios read as option pills; the native radio stays for keyboard and screen readers. */
 .pr-radio {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gn-s2);
   min-height: var(--gn-tap);
-  margin-right: 12px;
+  padding: 0 var(--gn-s4) 0 var(--gn-s3);
+  background: var(--gn-surface-2);
+  border: 1px solid var(--gn-border-strong);
+  border-radius: var(--gn-radius);
+  font-size: var(--gn-t-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pr-radio:has(input:checked) {
+  border-color: var(--gn-paper);
+  box-shadow: inset 0 0 0 1px var(--gn-paper);
+  background: #2e4d45;
 }
 
 .pr-radio input {
@@ -49,17 +156,16 @@
   height: 22px;
 }
 
-.pr-reminder {
-  margin: 0;
-  padding: 10px 12px;
-  border-left: 4px solid var(--gn-focus);
-  background: var(--gn-panel);
+.pr-go {
+  min-height: 52px;
+  width: 100%;
 }
 
 .pr-files,
 .pr-previewlabel {
   margin: 0;
   color: var(--gn-text-dim);
+  font-size: var(--gn-t-sm);
 }
 
 .pr-files a {
@@ -67,23 +173,24 @@
 }
 
 .pr-empty {
-  padding: 12px;
-  border: 1px dashed var(--gn-panel-edge);
+  padding: var(--gn-s4);
+  border: 1px dashed var(--gn-border-strong);
   border-radius: var(--gn-radius);
-  background: var(--gn-panel);
+  background: var(--gn-surface-1);
 }
 
 .pr-empty p {
-  margin: 0 0 8px;
+  margin: 0 0 var(--gn-s2);
 }
 
+/* The desk the paper lies on */
 .pr-preview {
   overflow: auto;
-  padding: 12px;
-  background: #1a2a26;
+  padding: var(--gn-s5) var(--gn-s4);
+  background: var(--gn-surface-2);
+  border: 1px solid var(--gn-border);
   border-radius: var(--gn-radius);
 }
-
 /* The sheet: always paper-white with black ink, on screen and in print. */
 .pr-page {
   position: relative;
@@ -163,13 +270,10 @@
 
 @media (max-width: 480px) {
   .pr-screen {
-    padding: 8px;
+    padding: var(--gn-s3);
   }
-  .pr-controls {
-    align-items: stretch;
-  }
-  .pr-controls > button {
-    width: 100%;
+  .pr-preview {
+    padding: var(--gn-s3) var(--gn-s2);
   }
 }
 
@@ -192,7 +296,18 @@
     max-width: none;
     display: block;
   }
+  .pr-layout,
+  .pr-main {
+    display: block;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+  }
+  .pr-side {
+    display: none !important;
+  }
   .pr-preview {
+    border: 0;
     overflow: visible;
     padding: 0;
     background: none;
