@@ -95,7 +95,10 @@ button.gn-primary:hover:not(:disabled) {
 }
 
 button.gn-primary:disabled {
-  opacity: 0.4;
+  background: var(--gn-surface-2);
+  border: 1px dashed var(--gn-border-strong);
+  color: var(--gn-text-dim);
+  opacity: 0.75;
 }
 
 /* Quiet: a tertiary action with no box until hovered */
@@ -262,23 +265,32 @@ fieldset {
 
 @media (max-width: 640px) {
   .gn-appbar-in {
+    flex-wrap: wrap;
     padding: var(--gn-s2) var(--gn-s3);
-    gap: var(--gn-s2);
+    gap: var(--gn-s1) var(--gn-s2);
+    min-height: 0;
   }
   .gn-brand {
     font-size: var(--gn-t-md);
   }
+  .gn-steps {
+    width: 100%;
+    gap: var(--gn-s1);
+  }
   .gn-step {
-    padding: 0 var(--gn-s1);
-  }
-  .gn-step:not([aria-current='step']) .gn-step-l {
-    display: none;
-  }
-  .gn-step[aria-current='step'] {
-    padding: 0 var(--gn-s3) 0 var(--gn-s1);
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2px;
+    min-height: 0;
+    padding: var(--gn-s1) var(--gn-s1);
+    border-radius: var(--gn-radius-sm);
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
   }
 }
-
 .gn-main {
   flex: 1;
 }
