@@ -1,0 +1,14 @@
+{
+  "name": "ghost-notch",
+  "description": "Ghost Notch project agent: runs the geometry tests after any file write under src/geometry.",
+  "tools": ["*"],
+  "resources": ["file://.kiro/steering/**/*.md", "file://CONTRACT.md"],
+  "hooks": {
+    "postToolUse": [
+      {
+        "matcher": "fs_write",
+        "command": "node scripts/hook-geometry.mjs"
+      }
+    ]
+  }
+}
