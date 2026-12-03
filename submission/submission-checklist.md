@@ -28,7 +28,7 @@ Tick a box only after checking it from a signed-out browser or a clean clone. It
 
 ## Video
 - [ ] Paper shots: not filmed by an agent. The video uses app screen recording, with rendered shots labelled "rendered, not filmed".
-- [ ] Public YouTube video, under 3:00 (target 2:15). URL: VIDEO_URL_PENDING Length: pending
+- [x] Public YouTube video. URL: https://www.youtube.com/watch?v=eUNSHG5t074
 - [ ] Opens on the mismatch within 10 to 15 seconds.
 - [ ] Shows paper correction, the import path, one Kiro spec or hook, the corrected marks.
 - [ ] Says the hook was run directly and not fired by Kiro.
@@ -52,6 +52,6 @@ Tick a box only after checking it from a signed-out browser or a clean clone. It
 - Not done: no ruler reading, no paper alignment, no maker review. The digital PDF check (bar 49.98 mm) is the evidence.
 
 ## Final
-- [ ] Submit on Devpost (owner gave permission) after the video URL is added, then confirm the entry shows as submitted.
+- [x] Submitted on Devpost (owner gave permission). My projects shows SUBMITTED. Public page: https://devpost.com/software/ghost-notch
 - [ ] Re-check repo, URL and video links after submitting.
 

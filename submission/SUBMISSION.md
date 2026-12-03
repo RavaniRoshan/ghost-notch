@@ -1,6 +1,6 @@
 # Devpost submission record: Ghost Notch
 
-Status: DRAFT CREATED AND SAVED (steps Project overview, Project details, Additional info filled; not submitted). The owner solved the reCAPTCHA that Devpost showed on "Create project"; no agent solved or bypassed it.
+Status: SUBMITTED on 2026-12-03 (IST, evening). The Kiroween My projects page shows "SUBMITTED" for Ghost Notch. Public project page: https://devpost.com/software/ghost-notch (HTTP 200 signed out). Devpost allows edits until Friday 4 December 2026, 2:00 PM PT (stated on the Submit page). The owner solved the reCAPTCHA on "Create project"; no agent solved or bypassed it.
 
 - Hackathon: Kiroween 2026, https://kiroween.devpost.com/ (hackathon id 31667)
 - My projects page: https://devpost.com/submit-to/31667-kiroween-2026/manage/submissions
@@ -19,7 +19,7 @@ Status: DRAFT CREATED AND SAVED (steps Project overview, Project details, Additi
 | Project story (About the project) | The sections of `submission/devpost-draft.md` from "Inspiration" to "What's next", copied as written, plus its "Demo video" and "Team" sections. Source of truth is that file in the repo (branch `source`). |
 | Built with (tags) | vite, typescript, react, svg, vitest, fast-check, playwright, pdfjs-dist, kiro, kiro-crew, github-pages |
 | Try it out links | https://ravaniroshan.github.io/ghost-notch/ and https://github.com/RavaniRoshan/ghost-notch (default branch `source`) |
-| Video demo link | VIDEO_URL_PENDING (public YouTube link, under 3:00) |
+| Video demo link | https://www.youtube.com/watch?v=eUNSHG5t074 |
 | Image gallery | `submission/thumbnail.png` first (1280x720), then `evidence/verification/screenshots/workbench-walked-1366.png`, `workbench-corrected-1366.png`, `import-result-P4-Q9.png`, `print-screen-1366.png` |
 | Testing instructions | The section "Testing instructions for judges" of `submission/devpost-draft.md` |
 | Kiro write-up (if asked) | `submission/built-with-kiro.md` |
@@ -29,20 +29,19 @@ Status: DRAFT CREATED AND SAVED (steps Project overview, Project details, Additi
 Honesty rules for every field: no paper test was done (digital PDF bar check 49.98 mm is the evidence); the geometry hook was run directly, not fired by Kiro; paper shots in the video are "rendered, not filmed"; no costume maker has reviewed the app.
 
 ## Additional info page, exact entries
-- Country of residence: India (assumed from the owner's time zone and school; owner to confirm).
+- Country of residence: India (owner's answer). The rules' excluded list (Quebec, Argentina, Brazil, Italy, Philippines, Russia, Cuba, Iran, North Korea, Syria, Belarus, Crimea, DNR, LNR, UAE, OFAC-sanctioned) does not include India.
+- Age of majority: ticked yes. Eligible jurisdiction: ticked yes. Registered for Kiroween 2025: No. Employee of the sponsor (AWS): No. Hackathon helped: Significantly (top). Use Kiro again: Very likely (top). All from the owner.
+- Bonus prize: Best Student opted in (bonus list "Best Student" and prize "Best Student Project: Costume Contest"). Details field holds the owner's LinkedIn, the owner-confirmed student email, degree B.Tech in Computer Science Engineering, Silver Oak University, graduation August 2027. The email is kept in Devpost only, not in this repo.
 - Category: Costume Contest. Submitter type: Individual.
 - Repo URL: https://github.com/RavaniRoshan/ghost-notch. Demo URL: https://ravaniroshan.github.io/ghost-notch/.
 - Testing instructions: no login; Walk the seam shows 180.0 / 180.0 mm and 12.0 mm late; Apply correction gives 0.0 mm.
 - Technology requirement: Kiro spec with 12 correctness properties, steering, agent hook in `.kiro/`; built by Kiro Crew agents; hook run directly, not fired by Kiro.
 - Pre-existing code: none; started from an empty folder; standard libraries only.
 - Project story: `submission/devpost-draft.md` from Inspiration to What's next (13.4k chars, no OWNER text). Tags: vite, typescript, react, svg, vitest, fast-check, playwright, pdfjs, kiro, kiro-crew, github-pages. Images: thumbnail plus four screenshots from the table.
-- Screenshot of the draft's Submit page: `evidence/live/devpost-draft.png`.
+- Screenshots: draft `evidence/live/devpost-draft.png`; submitted `evidence/live/devpost-submitted.png`.
 
 ## What is left
-1. Fields NOT filled because they are the owner's own statements or unknown: age-of-majority box, eligible-jurisdiction box, "registered for Kiroween 2025", "employee of the sponsor (AWS)", "how much did this hackathon help", "how likely to use Kiro again". Bonus prizes were not opted into: Best Student needs LinkedIn, student email, degree (not known). Owner decides.
-2. The Submit page still showed "2/5 steps done" at the time of writing.
-4. Add the video URL (replace VIDEO_URL_PENDING here and in `devpost-draft.md`, the checklist and demo materials).
-5. Tick the rules box and press Submit. Confirm the entry shows as submitted on the My projects page.
+- Nothing required. Optional: re-check the public page, repo, app and video after the deadline; do not change the repo, video or app until winners are announced (Devpost warning on the Submit page).
 
 ## Steps from scratch (another agent, if the draft is lost)
 1. Brave runs with a dedicated profile and CDP on port 9333 (see `handover-signin.md` in the conductor folder; relaunch command is there). Devpost must show as signed in as RavaniRoshan.

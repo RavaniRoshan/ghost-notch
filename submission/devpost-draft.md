@@ -1,6 +1,6 @@
 # Ghost Notch: Devpost draft (pass 2)
 
-Status: numbers come from `evidence/verification-report.md` (independent verifier, re-verification on tag `fix-1`) and `evidence/verification/` in this repo. The video link is the marker VIDEO_URL_PENDING until the video is public.
+Status: numbers come from `evidence/verification-report.md` (independent verifier, re-verification on tag `fix-1`) and `evidence/verification/` in this repo. Demo video: https://www.youtube.com/watch?v=eUNSHG5t074
 
 ## Tagline
 
@@ -82,7 +82,7 @@ Stack: Vite, TypeScript, React, SVG, print CSS, Vitest, fast-check, Playwright, 
 
 ## Demo video
 
-VIDEO_URL_PENDING
+https://www.youtube.com/watch?v=eUNSHG5t074
 
 ## Team
 
