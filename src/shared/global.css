@@ -304,7 +304,30 @@ fieldset {
 }
 
 .gn-footer a {
+  display: inline-block;
+  padding: 6px 4px;
   color: var(--gn-text);
+}
+
+.gn-main:focus {
+  outline: none;
+}
+
+/* Skip link: off screen until it has focus. */
+.gn-skip {
+  position: absolute;
+  left: var(--gn-s3);
+  top: -100px;
+  z-index: 10;
+  padding: var(--gn-s3) var(--gn-s4);
+  border-radius: var(--gn-radius);
+  background: var(--gn-paper);
+  color: var(--gn-ink);
+  font-weight: 700;
+}
+
+.gn-skip:focus {
+  top: var(--gn-s2);
 }
 
 .gn-sr-only {

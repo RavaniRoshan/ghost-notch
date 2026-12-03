@@ -27,15 +27,14 @@
 .im-error p { margin: 0; }
 
 /* ---------- Tools ---------- */
-.im-toolbar { display: flex; flex-wrap: wrap; gap: var(--gn-s2) var(--gn-s4); align-items: center; padding: var(--gn-s2) var(--gn-s3); background: var(--gn-surface-1); border: 1px solid var(--gn-border); border-radius: var(--gn-radius); }
+.im-toolbar { display: flex; flex-wrap: wrap; gap: var(--gn-s2) var(--gn-s3); align-items: center; padding: var(--gn-s2); background: var(--gn-surface-2); border: 1px solid var(--gn-border); border-radius: var(--gn-radius); }
 .im-acting { font-size: var(--gn-t-sm); color: var(--gn-text-dim); }
 .im-acting strong { color: var(--gn-text); }
 .im-tool-group { display: inline-flex; flex-wrap: wrap; gap: var(--gn-s1); align-items: center; }
 .im-step { gap: var(--gn-s2); font-size: var(--gn-t-sm); }
 .im-toolbar input { width: 5rem; }
-@media (min-width: 900px) {
-  .im-toolbar { position: sticky; top: 0; z-index: 5; box-shadow: var(--gn-shadow-2); }
-}
+/* Until a scan loads, the canvas is a compact drop area, not a 520 px empty box. */
+.im-stage[data-empty='true'] { height: 150px; min-height: 0; cursor: default; }
 
 /* ---------- Piece panels ---------- */
 .im-panels { display: grid; grid-template-columns: 1fr; gap: var(--gn-s4); }
@@ -91,5 +90,6 @@
 @media (max-width: 480px) {
   .im-screen { padding: var(--gn-s3); }
   .im-stage { height: 50vh; }
+  .im-stage[data-empty='true'] { height: 120px; }
   .im-final .gn-primary { width: 100%; }
 }

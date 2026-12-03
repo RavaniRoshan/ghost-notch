@@ -128,6 +128,28 @@ export function ImportScreen() {
   const base = import.meta.env.BASE_URL;
   const activeName = state.pieces[active]!.name;
 
+  const tools = (
+    <div className="im-toolbar" role="group" aria-label={`Image tools, acting on ${activeName}`}>
+        <span className="im-tool-group"><button type="button" data-testid="trace-undo" onClick={() => act.current?.undoPoint()}>Undo last point</button></span>
+        <span className="im-tool-group"><button type="button" data-testid="trace-zoom-in" onClick={() => act.current?.zoomIn()}>Zoom in</button>
+        <button type="button" data-testid="trace-zoom-out" onClick={() => act.current?.zoomOut()}>Zoom out</button></span>
+        <span className="im-tool-group"><button type="button" data-testid="trace-step-up" aria-label="Move selected point up" onClick={() => act.current?.nudge(0, -1)}>Up</button>
+        <button type="button" data-testid="trace-step-down" aria-label="Move selected point down" onClick={() => act.current?.nudge(0, 1)}>Down</button>
+        <button type="button" data-testid="trace-step-left" aria-label="Move selected point left" onClick={() => act.current?.nudge(-1, 0)}>Left</button>
+        <button type="button" data-testid="trace-step-right" aria-label="Move selected point right" onClick={() => act.current?.nudge(1, 0)}>Right</button></span>
+        <span className="im-tool-group im-step"><label htmlFor="im-step">Step (image px)</label>
+        <input
+          id="im-step"
+          type="number"
+          min="0.1"
+          step="any"
+          data-testid="nudge-size"
+          value={step}
+          onChange={(e) => setStep(Number(e.target.value) > 0 ? Number(e.target.value) : 1)}
+        /></span>
+    </div>
+  );
+
   return (
     <div className="im-screen">
       <header className="im-head">
@@ -164,27 +186,6 @@ export function ImportScreen() {
         </div>
       )}
 
-      <div className="im-toolbar" role="group" aria-label={`Image tools, acting on ${activeName}`}>
-        <span className="im-acting">Acting on: <strong>{activeName}</strong></span>
-        <span className="im-tool-group"><button type="button" data-testid="trace-undo" onClick={() => act.current?.undoPoint()}>Undo last point</button></span>
-        <span className="im-tool-group"><button type="button" data-testid="trace-zoom-in" onClick={() => act.current?.zoomIn()}>Zoom in</button>
-        <button type="button" data-testid="trace-zoom-out" onClick={() => act.current?.zoomOut()}>Zoom out</button></span>
-        <span className="im-tool-group"><button type="button" data-testid="trace-step-up" aria-label="Move selected point up" onClick={() => act.current?.nudge(0, -1)}>Up</button>
-        <button type="button" data-testid="trace-step-down" aria-label="Move selected point down" onClick={() => act.current?.nudge(0, 1)}>Down</button>
-        <button type="button" data-testid="trace-step-left" aria-label="Move selected point left" onClick={() => act.current?.nudge(-1, 0)}>Left</button>
-        <button type="button" data-testid="trace-step-right" aria-label="Move selected point right" onClick={() => act.current?.nudge(1, 0)}>Right</button></span>
-        <span className="im-tool-group im-step"><label htmlFor="im-step">Step (image px)</label>
-        <input
-          id="im-step"
-          type="number"
-          min="0.1"
-          step="any"
-          data-testid="nudge-size"
-          value={step}
-          onChange={(e) => setStep(Number(e.target.value) > 0 ? Number(e.target.value) : 1)}
-        /></span>
-      </div>
-
       <div className="im-panels">
         {state.pieces.map((p, i) => (
           <PiecePanel
@@ -194,6 +195,7 @@ export function ImportScreen() {
             piece={p}
             draft={drafts[i]!}
             step={step}
+            tools={i === active ? tools : undefined}
             onActivate={() => setActive(i as 0 | 1)}
             onProblem={setProblem}
             onEdit={(dp, pp) => edit(i, dp, pp)}
@@ -205,7 +207,6 @@ export function ImportScreen() {
           />
         ))}
       </div>
-
       <section className="im-panel im-final" aria-label="Landmarks">
         <h2 className="im-panel-title">Shared landmarks</h2>
         <div className="im-row">

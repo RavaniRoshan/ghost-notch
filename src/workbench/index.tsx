@@ -23,6 +23,11 @@ function systemPrefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+/** Phones start with the rules folded away to keep the page short. */
+function isNarrow(): boolean {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 640px)').matches;
+}
+
 const VERDICT_TEXT = { match: 'Match', mismatch: 'Mismatch', observation: 'Observation' } as const;
 
 export function Workbench() {
@@ -38,6 +43,8 @@ export function Workbench() {
   const fm = analysis?.firstMismatch ?? null;
   const target = fm ? fm.refD : L;
   const [selected, setSelected] = useState(0);
+  const [rulesOpen, setRulesOpen] = useState(() => !isNarrow());
+  const [fineOpen, setFineOpen] = useState(() => !isNarrow());
 
   // One playhead: the animation and the scrubber both write it through SET_PLAYHEAD.
   const playhead = Math.min(s.ui.playhead, L);
@@ -168,7 +175,6 @@ export function Workbench() {
       {header}
       {error}
 
-      <div className="wb-side">
         <section className="wb-readout" aria-label="Result" data-testid="readout" data-verdict={analysis.verdict}>
           <p className="wb-verdict" data-testid="verdict" data-verdict={analysis.verdict}>
             <span aria-hidden="true">{verdictGlyph}</span>
@@ -191,129 +197,10 @@ export function Workbench() {
             </div>
           </div>
           {analysis.verdict === 'observation' && <p className="wb-note" data-testid="observation-label">{STRINGS.observation}</p>}
+          {analysis.verdict === 'observation' && !s.intentConfirmed && <p className="wb-note" data-testid="intent-hint">To treat this as a fault, open "Rules, reference and direction" and tick "I confirm this ease is intended".</p>}
           {anyImport && <p className="wb-note" data-testid="estimate-label">{STRINGS.estimate}</p>}
           <button type="button" className="gn-primary wb-walk" data-testid="walk-the-seam" onClick={walk}>{STRINGS.walkTheSeam}</button>
         </section>
-
-        <section className="wb-panel wb-correct" aria-label="Correct the mark">
-          <h2 className="wb-h2">Correct the {input.moving.name} mark</h2>
-          {sug?.status === 'suggested' && (
-            <p data-testid="suggestion-text" className="wb-suggest">
-              <span aria-hidden="true">{'\u25CF '}</span>
-              {sug.text} After the move: {sug.after.rows.map((r) => formatSignedMm(r.residual)).join(' and ')}.
-            </p>
-          )}
-          {sug?.status === 'nothing_to_correct' && (
-            <div className="wb-done">
-              <p data-testid="suggestion-text" className="wb-suggest wb-suggest-ok">Nothing to correct.</p>
-              {modified ? (
-                <p className="wb-note">The marks now meet. Next: print the correction at actual size and mark it on your paper piece.</p>
-              ) : (
-                <>
-                  <p className="wb-note">The marks meet where they should. Next: print the original pieces to repeat the paper test, or check your own pattern.</p>
-                  <div className="wb-buttons">
-                    <button type="button" onClick={() => dispatch({ type: 'START_IMPORT' })}>Try your own pattern</button>
-                    <button type="button" onClick={() => dispatch({ type: 'NAVIGATE', screen: 'print' })}>Open the print page</button>
-                  </div>
-                </>
-              )}
-            </div>
-          )}
-          {sug?.status === 'refused' && (
-            <div data-testid="refusal-text" role="status" className="wb-refusal">
-              <p>{sug.text}{sug.reason === 'intent_unconfirmed' ? ' Leave the paper pattern for review.' : ''}</p>
-              <p>Still differs: {sug.stillDiffers.map((r) => `${r.name} ${formatSignedMm(r.residual)}`).join(', ')}.</p>
-            </div>
-          )}
-          {s.pending && sug?.status === 'suggested' && (
-            <p className="wb-note" data-testid="preview-text">
-              Preview only: the new mark is drawn at {formatMm(s.pending.newD)} from {start}. Nothing has changed yet.
-            </p>
-          )}
-
-          <div className="wb-group" role="group" aria-label="Decide">
-            <div className="wb-buttons">
-              <button type="button" data-testid="preview-correction" disabled={sug?.status !== 'suggested'} onClick={() => dispatch({ type: 'PREVIEW_CORRECTION' })}>Preview correction</button>
-              <button type="button" className="gn-primary" data-testid="apply-correction" disabled={sug?.status !== 'suggested'} onClick={() => dispatch({ type: 'APPLY_CORRECTION' })}>Apply correction</button>
-            </div>
-          </div>
-
-          <div className="wb-group" role="group" aria-label="Fine-tune the mark">
-            <p className="wb-group-name">Fine-tune by hand</p>
-            <div className="wb-fields">
-              {input.moving.notches.length > 1 && (
-                <label className="wb-field">
-                  <span>Mark to move</span>
-                  <select value={sel} onChange={(e) => setSelected(Number(e.target.value))}>
-                    {input.moving.notches.map((_, i) => <option key={i} value={i}>{lm[i + 1]}</option>)}
-                  </select>
-                </label>
-              )}
-              {input.moving.notches.map((d, i) => (
-                <label key={i} className="wb-field">
-                  <span>{input.moving.name} {lm[i + 1]} mark (mm from {start})</span>
-                  <NumberField
-                    testId={`notch-input-${i}`}
-                    label={`${input.moving.name} ${lm[i + 1]} mark position (mm from ${start})`}
-                    value={d}
-                    onCommit={(v) => dispatch({ type: 'SET_NOTCH', index: i, d: v })}
-                  />
-                </label>
-              ))}
-              <div className="wb-step-pair">
-                <button type="button" data-testid="notch-step-minus" aria-label={`Move mark 1 mm toward ${start}`} onClick={() => dispatch({ type: 'MOVE_NOTCH_BY', index: sel, delta: -1 })}>{'\u2212'}1 mm</button>
-                <button type="button" data-testid="notch-step-plus" aria-label={`Move mark 1 mm toward ${end}`} onClick={() => dispatch({ type: 'MOVE_NOTCH_BY', index: sel, delta: 1 })}>+1 mm</button>
-              </div>
-            </div>
-          </div>
-
-          <div className="wb-group" role="group" aria-label="History and review">
-            <p className="wb-group-name">History and review</p>
-            <div className="wb-buttons">
-              <button type="button" data-testid="undo" disabled={!canUndo(s)} onClick={() => dispatch({ type: 'UNDO' })}>Undo</button>
-              <button type="button" data-testid="redo" disabled={!canRedo(s)} onClick={() => dispatch({ type: 'REDO' })}>Redo</button>
-              <button type="button" data-testid="revert" disabled={!modified} onClick={() => dispatch({ type: 'REVERT' })}>Revert to original</button>
-              <button type="button" data-testid="compare" aria-pressed={s.compare} onClick={() => dispatch({ type: 'SET_COMPARE', on: !s.compare })}>Compare with original</button>
-              <button type="button" data-testid="rewalk" onClick={walk}>Walk again</button>
-            </div>
-            {s.compare && !modified && <p className="wb-note">Nothing has changed yet, so the working copy equals the original.</p>}
-            {s.compare && modified && orig && (
-              <p className="wb-note" data-testid="compare-text">
-                Original: {orig.rows.map((r) => formatSignedMm(r.residual)).join(' and ')}. Working copy: {rows.map((r) => formatSignedMm(r.residual)).join(' and ')}.
-              </p>
-            )}
-          </div>
-
-          <div className="wb-next">
-            <button type="button" className="gn-primary" data-testid="print-correction" disabled={!modified} onClick={() => dispatch({ type: 'NAVIGATE', screen: 'print' })}>{STRINGS.printCorrection}</button>
-            {!modified && <span className="wb-note">Apply a correction first, then print it at actual size.</span>}
-          </div>
-        </section>
-
-        <section className="wb-panel wb-setup" aria-label="Setup">
-          <h2 className="wb-h2">Reference and direction</h2>
-          <div className="wb-fields">
-            <label className="wb-field">
-              <span>Reference piece</span>
-              <select data-testid="reference-select" aria-label="Reference piece" value={ref.id} onChange={(e) => dispatch({ type: 'SET_REFERENCE', pieceId: e.target.value })}>
-                {s.pieces.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-              </select>
-            </label>
-            <button type="button" data-testid="swap-reference" onClick={() => dispatch({ type: 'SET_REFERENCE', pieceId: mov.id })}>Swap reference</button>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={s.walkReversed}
-              aria-label="Walk direction"
-              aria-describedby="wb-dir"
-              data-testid="direction-toggle"
-              onClick={() => dispatch({ type: 'SET_WALK_REVERSED', reversed: !s.walkReversed })}
-            >
-              Walk direction: <span id="wb-dir">{start} to {end}</span>
-            </button>
-          </div>
-        </section>
-      </div>
 
       <div className="wb-main">
         <section className="wb-stage" aria-label="Walk">
@@ -427,7 +314,107 @@ export function Workbench() {
             </table>
           </div>
           <p className="wb-note" data-testid="totals-status">{t.compatible ? '\u25CF Totals compatible' : '\u25B2 Totals differ'}. {'\u25B2'} marks an interval outside tolerance.</p>
-          <div className="wb-fields wb-fields-rule">
+        </section>
+      </div>
+      <div className="wb-side">
+        <section className="wb-panel wb-correct" aria-label="Correct the mark">
+          <h2 className="wb-h2">Correct the {input.moving.name} mark</h2>
+          {sug?.status === 'suggested' && (
+            <p data-testid="suggestion-text" className="wb-suggest">
+              <span aria-hidden="true">{'\u25CF '}</span>
+              {sug.text} After the move: {sug.after.rows.map((r) => formatSignedMm(r.residual)).join(' and ')}.
+            </p>
+          )}
+          {sug?.status === 'nothing_to_correct' && (
+            <div className="wb-done">
+              <p data-testid="suggestion-text" className="wb-suggest wb-suggest-ok">Nothing to correct.</p>
+              {modified ? (
+                <p className="wb-note">The marks now meet. Next: print the correction at actual size and mark it on your paper piece.</p>
+              ) : (
+                <>
+                  <p className="wb-note">The marks meet where they should. Next: print the original pieces to repeat the paper test, or check your own pattern.</p>
+                  <div className="wb-buttons">
+                    <button type="button" onClick={() => dispatch({ type: 'START_IMPORT' })}>Try your own pattern</button>
+                    <button type="button" onClick={() => dispatch({ type: 'NAVIGATE', screen: 'print' })}>Open the print page</button>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+          {sug?.status === 'refused' && (
+            <div data-testid="refusal-text" role="status" className="wb-refusal">
+              <p>{sug.text}{sug.reason === 'intent_unconfirmed' ? ' Leave the paper pattern for review.' : ''}</p>
+              <p>Still differs: {sug.stillDiffers.map((r) => `${r.name} ${formatSignedMm(r.residual)}`).join(', ')}.</p>
+            </div>
+          )}
+          {s.pending && sug?.status === 'suggested' && (
+            <p className="wb-note" data-testid="preview-text">
+              Preview only: the new mark is drawn at {formatMm(s.pending.newD)} from {start}. Nothing has changed yet.
+            </p>
+          )}
+
+          <div className="wb-group" role="group" aria-label="Decide">
+            <div className="wb-buttons">
+              <button type="button" data-testid="preview-correction" disabled={sug?.status !== 'suggested'} onClick={() => dispatch({ type: 'PREVIEW_CORRECTION' })}>Preview correction</button>
+              <button type="button" className="gn-primary" data-testid="apply-correction" disabled={sug?.status !== 'suggested'} onClick={() => dispatch({ type: 'APPLY_CORRECTION' })}>Apply correction</button>
+            </div>
+          </div>
+
+          <details className="wb-group wb-fine" open={fineOpen} onToggle={(e) => setFineOpen(e.currentTarget.open)}>
+            <summary className="wb-group-name">Fine-tune by hand</summary>
+            <div className="wb-fields">
+              {input.moving.notches.length > 1 && (
+                <label className="wb-field">
+                  <span>Mark to move</span>
+                  <select value={sel} onChange={(e) => setSelected(Number(e.target.value))}>
+                    {input.moving.notches.map((_, i) => <option key={i} value={i}>{lm[i + 1]}</option>)}
+                  </select>
+                </label>
+              )}
+              {input.moving.notches.map((d, i) => (
+                <label key={i} className="wb-field">
+                  <span>{input.moving.name} {lm[i + 1]} mark (mm from {start})</span>
+                  <NumberField
+                    testId={`notch-input-${i}`}
+                    label={`${input.moving.name} ${lm[i + 1]} mark position (mm from ${start})`}
+                    value={d}
+                    onCommit={(v) => dispatch({ type: 'SET_NOTCH', index: i, d: v })}
+                  />
+                </label>
+              ))}
+              <div className="wb-step-pair">
+                <button type="button" data-testid="notch-step-minus" aria-label={`Move mark 1 mm toward ${start}`} onClick={() => dispatch({ type: 'MOVE_NOTCH_BY', index: sel, delta: -1 })}>{'\u2212'}1 mm</button>
+                <button type="button" data-testid="notch-step-plus" aria-label={`Move mark 1 mm toward ${end}`} onClick={() => dispatch({ type: 'MOVE_NOTCH_BY', index: sel, delta: 1 })}>+1 mm</button>
+              </div>
+            </div>
+          </details>
+
+          <div className="wb-group" role="group" aria-label="History and review">
+            <p className="wb-group-name">History and review</p>
+            <div className="wb-buttons">
+              <button type="button" data-testid="undo" disabled={!canUndo(s)} onClick={() => dispatch({ type: 'UNDO' })}>Undo</button>
+              <button type="button" data-testid="redo" disabled={!canRedo(s)} onClick={() => dispatch({ type: 'REDO' })}>Redo</button>
+              <button type="button" data-testid="revert" disabled={!modified} onClick={() => dispatch({ type: 'REVERT' })}>Revert to original</button>
+              <button type="button" data-testid="compare" aria-pressed={s.compare} onClick={() => dispatch({ type: 'SET_COMPARE', on: !s.compare })}>Compare with original</button>
+              <button type="button" data-testid="rewalk" onClick={walk}>Walk again</button>
+            </div>
+            {s.compare && !modified && <p className="wb-note">Nothing has changed yet, so the working copy equals the original.</p>}
+            {s.compare && modified && orig && (
+              <p className="wb-note" data-testid="compare-text">
+                Original: {orig.rows.map((r) => formatSignedMm(r.residual)).join(' and ')}. Working copy: {rows.map((r) => formatSignedMm(r.residual)).join(' and ')}.
+              </p>
+            )}
+          </div>
+
+          <div className="wb-next">
+            <button type="button" className="gn-primary" data-testid="print-correction" disabled={!modified} onClick={() => dispatch({ type: 'NAVIGATE', screen: 'print' })}>{STRINGS.printCorrection}</button>
+            {!modified && <span className="wb-note">Apply a correction first, then print it at actual size.</span>}
+          </div>
+        </section>
+
+        <details className="wb-panel wb-setup" aria-label="Setup" open={rulesOpen} onToggle={(e) => setRulesOpen(e.currentTarget.open)}>
+          <summary className="wb-h2 wb-summary">Rules, reference and direction</summary>
+          <div className="wb-fields">
             <label className="wb-field">
               <span>Tolerance (mm)</span>
               <NumberField testId="tolerance-input" label="Tolerance (mm)" value={s.tolerance} min={0} onCommit={(v) => dispatch({ type: 'SET_TOLERANCE', value: v })} />
@@ -437,8 +424,27 @@ export function Workbench() {
               I confirm this ease is intended
             </label>
           </div>
-        </section>
-      </div>
+          <div className="wb-fields wb-fields-rule">
+            <label className="wb-field">
+              <span>Reference piece</span>
+              <select data-testid="reference-select" aria-label="Reference piece" value={ref.id} onChange={(e) => dispatch({ type: 'SET_REFERENCE', pieceId: e.target.value })}>
+                {s.pieces.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+              </select>
+            </label>
+            <button type="button" data-testid="swap-reference" onClick={() => dispatch({ type: 'SET_REFERENCE', pieceId: mov.id })}>Swap reference</button>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={s.walkReversed}
+              aria-label="Walk direction"
+              aria-describedby="wb-dir"
+              data-testid="direction-toggle"
+              onClick={() => dispatch({ type: 'SET_WALK_REVERSED', reversed: !s.walkReversed })}
+            >
+              Walk direction: <span id="wb-dir">{start} to {end}</span>
+            </button>
+          </div>
+        </details>      </div>
     </div>
   );
 }

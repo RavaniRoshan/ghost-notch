@@ -60,7 +60,7 @@ export function Figure(p: Props) {
     }
     const xs = all.map((q) => q.x);
     const ys = all.map((q) => q.y);
-    const pad = 10;
+    const pad = 12; // framing only: a little air around the curves so the ghost never touches the edge
     const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad;
     const minY = Math.min(...ys) - pad, maxY = Math.max(...ys) + pad;
     return { refBand, movBand, movStitch, refStitch, movCutPts, refCutPts, vb: { x: minX, y: minY, w: maxX - minX, h: maxY - minY } };
@@ -135,9 +135,14 @@ export function Figure(p: Props) {
         {/* labels are HTML so they keep a readable size at any zoom */}
         <span className="wb-lbl" style={pct(pointAt(refPath, 0))}>{lm[0]}</span>
         <span className="wb-lbl" style={pct(pointAt(refPath, L))}>{lm[lm.length - 1]}</span>
-        {refNotchPts.map((q, i) => (
-          <span key={i} className="wb-lbl wb-lbl-ref" style={pct(q)}>{`${lm[i + 1]} (${input.reference.name})`}</span>
-        ))}
+        {refNotchPts.map((q, i) => {
+          // The label hangs on the side away from the old mark, so it never sits on the mark's square.
+          const away = i === fmIdx && b ? (b.x >= q.x ? '-104%' : '4%') : null;
+          const st = pct(q);
+          return (
+            <span key={i} className="wb-lbl wb-lbl-ref" style={away ? { ...st, ['--tx' as string]: away } : st}>{`${lm[i + 1]} (${input.reference.name})`}</span>
+          );
+        })}
         {showDim && dimMid && p.mismatch && (
           <span className="wb-lbl wb-lbl-dim" style={pct(dimMid)} data-testid="dimension-label">
             {`${formatMm(p.mismatch.mm)} ${p.mismatch.direction}`}

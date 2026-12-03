@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
-import type { ChangeEvent, KeyboardEvent, PointerEvent } from 'react';
+import type { ChangeEvent, KeyboardEvent, PointerEvent, ReactNode } from 'react';
 import type { Pt } from '../geometry/types';
 import type { PieceInput } from '../state';
 import { clientToImage, fitView, imageToStage, panBy, zoomAbout } from './coords';
@@ -29,10 +29,12 @@ interface Props {
   onEdit(draft: Partial<Draft>, piece: Partial<PieceInput>): void;
   onFile(file: File): void;
   onStartsAt(v: 'first' | 'last'): void;
+  /** Image tools for this piece, shown under its canvas. Only the active piece gets them, so each control exists once. */
+  tools?: ReactNode;
 }
 
 export const PiecePanel = forwardRef<PanelHandle, Props>(function PiecePanel(props, ref) {
-  const { id, piece, draft, step, onActivate, onProblem, onEdit, onFile, onStartsAt } = props;
+  const { id, piece, draft, step, onActivate, onProblem, onEdit, onFile, onStartsAt, tools } = props;
   const stageRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -274,6 +276,7 @@ export const PiecePanel = forwardRef<PanelHandle, Props>(function PiecePanel(pro
       <div
         ref={stageRef}
         className="im-stage"
+        data-empty={img && draft.url ? undefined : 'true'}
         data-testid={`trace-canvas-${id}`}
         tabIndex={0}
         role="group"
@@ -313,6 +316,7 @@ export const PiecePanel = forwardRef<PanelHandle, Props>(function PiecePanel(pro
         {img && piece.tracePx.map((p, i) => markerProps({ kind: 'trace', index: i }, p, `trace-point-${id}-${i}`, `Trace point ${i + 1}`, 'im-m-trace'))}
         {img && marker && markerProps({ kind: 'notch', index: 0 }, marker, `notch-marker-${id}`, 'Internal notch', 'im-m-notch')}
       </div>
+      {tools}
       <p className="im-dim" aria-hidden="true">Zoom {Math.round((view.scale / (img ? fitView(size.w, size.h, img.widthPx, img.heightPx).scale || 1 : 1)) * 100)}% of fit</p>
 
       <div className="im-row">

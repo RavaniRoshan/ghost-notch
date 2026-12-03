@@ -110,3 +110,22 @@ Owner brief: the build so far was a prototype; polish the UI and make a good das
 **Not used.** No CSS framework, icon or font package, remote font or runtime dependency. The four registry skills were read as text only: no installer, no `npx skills add`, no global CLI, and no `.claude/` or `.agents/` files were created or committed.
 
 **Known limits.** The figure's drawing area still takes its shape from the whole walk range (`Figure.tsx` viewBox logic is unchanged), so the curves are smaller on a phone than a tighter crop would give. Changing it means touching drawing geometry, so it was left for a later patch.
+
+## UI polish, fix round 1 (from the independent check of dd6c545)
+
+Same rulings as the polish round. Frozen: `src/geometry`, `src/fixtures`, `src/state`, marks, `formatMm`. `src/workbench/Figure.tsx` was unfrozen for framing only (padding and label offsets). No computed number changed. No test changed.
+
+| # | Finding | Change | Guided by |
+|---|---|---|---|
+| S1 | Tab order jumped back up the page | The DOM order is now the reading order at every width: header, verdict and Walk, figure and its controls, interval table, correction, rules. Wide screens place the groups with CSS grid only (`.wb-main` left, `.wb-side` right), with no `order`. Measured at 1440 and 390: Walk, Pause, Replay, Show results, Reduce motion, scrubber, ease inputs, Preview, Apply, Compare, Walk again, Rules. | web-design-guidelines (focus order follows DOM), WCAG 2.4.3 |
+| S2 | 390 px page 3261 px tall | Now 2787 px. Tolerance, intent, reference, swap and direction sit under one disclosure "Rules, reference and direction". "Fine-tune by hand" is a disclosure. Both start closed on phones (`matchMedia` at 640 px) and open on wide screens. Interval cards use three columns with the label above the value. The scrubber label is visually hidden on phones (the `aria-label` stays). The hero and Walk stay inside the first viewport (Walk at y 532 of 844). A hint under an observation says where to confirm intent. | ui-ux-pro-max (progressive disclosure, mobile-first), effective-ui-design (fewer choices at once) |
+| S3 | Figure framing | `Figure.tsx`: the label of the reference mark hangs on the side away from the old mark, so it no longer sits on the square. The "late" tag is lifted (CSS offset -230%). Padding 12. The box is still fitted to the whole walk range on purpose: the ghost swings far from the stop, and a tighter box would cut it off when scrubbing to the end. | frontend-design (label placement is part of the drawing) |
+| S4 | Import tools far from the canvases, large empty canvases | The tool group (undo, zoom, nudge, step) is rendered under the canvas of the active piece only (each test id still exists once). An empty canvas is 150 px (120 px on phones) until a scan loads. | effective-ui-design (keep related actions close, Fitts) |
+| N1 | Footer links 19 px tall | `padding: 6px 4px`, inline-block (about 31 px). | WCAG 2.5.8 |
+| N2 | No skip link, no theme colour | `Skip to main content` link (hidden until focused, hidden in print), `<main id="gn-main">`, `<meta name="theme-color">`. | web-design-guidelines |
+| T | "Interval residual" wrapped at 1440 | `white-space: nowrap` on that header. | |
+| N4 | Observation had no next step | One sentence (`data-testid="intent-hint"`) under the observation label while intent is unconfirmed. | |
+
+Not done: N3 (disabled button opacity), N5, N6 (judged correct as they are).
+
+Known limit left: the figure box is still fitted to the full walk range, so on a phone the curves fill about 60% of its width.

@@ -49,8 +49,9 @@ function Screens() {
   const { screen, ui } = useAppState();
   return (
     <div className="gn-app" data-reduced={ui.reducedMotion === true ? 'true' : undefined}>
+      <a className="gn-skip gn-nav" href="#gn-main">Skip to main content</a>
       <AppBar screen={screen} />
-      <main className="gn-main" data-testid="screen" data-screen={screen}>
+      <main className="gn-main" id="gn-main" tabIndex={-1} data-testid="screen" data-screen={screen}>
         {screen === 'workbench' && <Workbench />}
         {screen === 'import' && <ImportScreen />}
         {screen === 'print' && <PrintScreen />}
