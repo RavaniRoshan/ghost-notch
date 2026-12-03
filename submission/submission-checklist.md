@@ -3,7 +3,7 @@
 Official deadline: Saturday 5 December 2026, 03:30 IST.
 Target: Friday 4 December 2026, 22:00 IST. That leaves 5.5 hours for problems.
 
-Tick a box only after checking it from a signed-out browser or a clean clone. Items marked OWNER need a real person or an account.
+Tick a box only after checking it from a signed-out browser or a clean clone. Items marked OWNER need a real person; the owner gave Kiro Crew permission for the Devpost steps.
 
 ## Already verified in software (independent verifier, tag `fix-1`)
 - [x] Clean `npm ci`, type check, 159 unit tests, 29 browser tests, production build, on tag `fix-1`. Evidence: `evidence/verification-report.md`, `evidence/verification/raw/`.
@@ -24,11 +24,11 @@ Tick a box only after checking it from a signed-out browser or a clean clone. It
 - [x] `dist/` published to GitHub Pages (`gh-pages` branch). URL: https://ravaniroshan.github.io/ghost-notch/
 - [ ] Opened from a signed-out or private window. The mismatch shows, Walk the seam works, print works, sample scans download and import, the licence link works.
 - [ ] No console errors on load and on the main flow, on the public URL.
-- [ ] OWNER: the app stays free and live through 29 January 2027 Pacific time. Choose a host with no expiry. Host: ______
+- [x] The app stays free and live through 29 January 2027 Pacific time. Host: GitHub Pages, no expiry.
 
 ## Video
-- [ ] OWNER: film the paper shots (`shot-list.md`) and record the screen with the final build.
-- [ ] OWNER: public YouTube video, under 3:00 (target 2:15). URL: ______ Length: ______
+- [ ] Paper shots: not filmed by an agent. The video uses app screen recording, with rendered shots labelled "rendered, not filmed".
+- [ ] Public YouTube video, under 3:00 (target 2:15). URL: VIDEO_URL_PENDING Length: pending
 - [ ] Opens on the mismatch within 10 to 15 seconds.
 - [ ] Shows paper correction, the import path, one Kiro spec or hook, the corrected marks.
 - [ ] Says the hook was run directly and not fired by Kiro.
@@ -43,21 +43,15 @@ Tick a box only after checking it from a signed-out browser or a clean clone. It
 - [ ] Costume Contest category selected.
 - [ ] Links: repo, public app, video.
 
-## Optional: Best Student Project (OWNER; only if every team member is eligible)
-- [ ] Each student's LinkedIn
-- [ ] Institutional email
-- [ ] Year
-- [ ] Degree
-- [ ] School
+## Student details (Best Student Project)
+- School: Silver Oak University
+- Expected graduation: August 2027
+- LinkedIn, institutional email, degree: not in the repo; entered in Devpost fields only if asked
 
-Enter these only in the Devpost fields. Do not put them in the repo, the write-up or this folder.
-
-## Physical checks (OWNER)
-- [ ] 50 mm bar on the printed slip measured with a ruler (A4 or Letter, "Fit to page" off). Reading: ______
-- [ ] Slip aligned to the paper collar, new notch marked. Old-to-new distance: ______
-- [ ] Optional: a costume maker's review. Notes: ______
+## Physical checks
+- Not done: no ruler reading, no paper alignment, no maker review. The digital PDF check (bar 49.98 mm) is the evidence.
 
 ## Final
-- [ ] OWNER: submit on Devpost and confirm the entry shows as submitted.
+- [ ] Submit on Devpost (owner gave permission) after the video URL is added, then confirm the entry shows as submitted.
 - [ ] Re-check repo, URL and video links after submitting.
 

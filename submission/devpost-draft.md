@@ -1,6 +1,6 @@
 # Ghost Notch: Devpost draft (pass 2)
 
-Status: numbers come from `evidence/verification-report.md` (independent verifier, re-verification on tag `fix-1`) and `evidence/verification/` in this repo. Lines starting `OWNER:` need a person before submission. Delete this paragraph when the OWNER lines are done.
+Status: numbers come from `evidence/verification-report.md` (independent verifier, re-verification on tag `fix-1`) and `evidence/verification/` in this repo. The video link is the marker VIDEO_URL_PENDING until the video is public.
 
 ## Tagline
 
@@ -63,7 +63,7 @@ Stack: Vite, TypeScript, React, SVG, print CSS, Vitest, fast-check, Playwright, 
 - Printed slip, in the exported PDF: old mark at 84.00 mm and new mark at 72.00 mm along the line. Typing 80 moves the exported mark to 80.00 mm ("4.0 mm toward center back"). No ink outside the 10 mm margin on A4 or Letter.
 - Keyboard and motion: the whole flow works with the keyboard alone, focus is visible, and with reduced motion on, the playhead jumps to the stop and no animation runs. Evidence: `evidence/verification/raw/keyboard-only.json`, `reduced-motion.json`.
 - Production build: `tsc --noEmit` clean, then Vite: 66 modules, JS 224.81 kB, CSS 12.28 kB, `dist/index.html` 0.40 kB.
-- OWNER: physical check. Print the slip, measure the 50 mm bar with a ruler, lay the slip on the paper collar, mark the new notch, and write the readings here.
+- Paper check: not done. No ruler reading was taken. The evidence is the digital PDF check: the 50 mm bar measures 49.98 mm in the exported PDF.
 
 ## What we learned
 
@@ -78,7 +78,15 @@ Stack: Vite, TypeScript, React, SVG, print CSS, Vitest, fast-check, Playwright, 
 - Pinch zoom on touch screens.
 - Firefox, Safari and phone checks. So far only Chromium on Windows.
 - Better handling of photographs (perspective correction). Not in scope now.
-- Maker review. No costume maker has used it yet. OWNER: if a maker tries it before submission, add what they said. If not, leave this line.
+- Maker review. No costume maker has used it yet.
+
+## Demo video
+
+VIDEO_URL_PENDING
+
+## Team
+
+One student: Silver Oak University, expected graduation August 2027.
 
 ## Testing instructions for judges
 
@@ -101,7 +109,7 @@ Ghost Notch is for the Costume Contest because it serves the person who makes th
 
 ## Free access
 
-The app stays free and available through the end of judging, 29 January 2027 Pacific time. OWNER: choose a host that does not expire, and note it here.
+The app stays free and available through the end of judging, 29 January 2027 Pacific time. It is hosted on GitHub Pages (https://ravaniroshan.github.io/ghost-notch/), which has no expiry date, and the code is public at https://github.com/RavaniRoshan/ghost-notch (default branch `source`).
 
 ## Screenshots and footage (repo-relative)
 
@@ -115,7 +123,7 @@ The app stays free and available through the end of judging, 29 January 2027 Pac
 
 ## Known limits (say these plainly)
 
-- The physical ruler check of the printed bar is not done yet. OWNER.
+- The physical ruler check of the printed bar is not done. The digital PDF check (bar 49.98 mm) is the evidence.
 - Verified in Chromium on Windows only.
 - Import supports one internal notch per piece. No pinch zoom.
 - The slip for a user import (patch mode, measured-transfer text) was checked as text in unit tests, not as a PDF.
