@@ -185,7 +185,7 @@ Actions (all pure, `reducer(state, action)`):
 
 | Kind | Actions |
 |---|---|
-| navigation | `NAVIGATE {screen}`, `LOAD_SAMPLE`, `START_IMPORT` (blank pieces, landmarks `Start/Match mark/End`, `intentConfirmed=false`, screen import), `START_OVER` (back to the sample on the workbench, clears everything), `DISMISS_ERROR` |
+| navigation | `NAVIGATE {screen}`, `LOAD_SAMPLE`, `START_IMPORT` (blank pieces, landmarks `Start/Match/End`, `intentConfirmed=false`, screen import), `START_OVER` (back to the sample on the workbench, clears everything), `DISMISS_ERROR` |
 | input edits | `SET_PIECE`, `SET_SCALE`, `SET_TRACE`, `SET_PIECE_NOTCHES`, `SET_STARTS_AT`, `SET_ENDS_IDENTIFIABLE`, `SET_WALK_REVERSED`, `SET_LANDMARKS`, `SET_REFERENCE`, `SET_EASE`, `SET_INTENT_CONFIRMED`, `SET_TOLERANCE` |
 | working copy | `SET_NOTCH {index, d}`, `MOVE_NOTCH_BY {index, delta}`, `PREVIEW_CORRECTION`, `CLEAR_PENDING`, `APPLY_CORRECTION`, `UNDO`, `REDO`, `REVERT`, `SET_COMPARE {on}` |
 | presentation | `SET_PLAYHEAD {d}`, `SET_PLAYING`, `SET_REDUCED_MOTION`, `SET_PAPER` |

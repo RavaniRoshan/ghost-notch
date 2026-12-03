@@ -94,6 +94,13 @@ export function ImportScreen() {
     dispatch({ type: 'START_IMPORT' });
   };
 
+  /** Integration: the way back to the sample workbench without importing anything. */
+  const backToSample = () => {
+    for (const d of live.current.drafts) if (d.url) URL.revokeObjectURL(d.url);
+    stored = null;
+    dispatch({ type: 'START_OVER' });
+  };
+
   const missing = readiness(state.pieces, drafts, startConfirmed);
 
   const openWorkbench = () => {
@@ -124,6 +131,7 @@ export function ImportScreen() {
   return (
     <div className="im-screen">
       <header className="im-head">
+        <button type="button" data-testid="import-back" onClick={backToSample}>Back to the sample</button>
         <h1>{STRINGS.checkMyPattern}</h1>
         <p>
           Load a flat scan or digital crop of each piece (JPG or PNG). Your images stay in this browser and are never uploaded.

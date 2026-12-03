@@ -115,7 +115,7 @@ export function reducer(s: AppState, a: Action): AppState {
         screen: 'import',
         pieces: [blankImportedPiece('piece-a', 'Reference piece'), blankImportedPiece('piece-b', 'Second piece')],
         referenceId: 'piece-a',
-        landmarks: ['Start', 'Match mark', 'End'],
+        landmarks: ['Start', 'Match', 'End'],
         walkReversed: false,
         ease: [0, 0],
         intentConfirmed: false,

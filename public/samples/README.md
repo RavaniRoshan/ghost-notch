@@ -26,8 +26,8 @@ Both lines are 140 mm. The notch is 62.0 mm from the start on A and 53.5 mm on B
 
 | Interval | Reference A | Moving B | Residual |
 |---|---|---|---|
-| Start to Match mark | 62.0 | 53.5 | -8.5 mm |
-| Match mark to End | 78.0 | 86.5 | +8.5 mm |
+| Start to Match | 62.0 | 53.5 | -8.5 mm |
+| Match to End | 78.0 | 86.5 | +8.5 mm |
 
 Totals match (140 / 140). The mark on B is 8.5 mm early, measured from the start. After you confirm that no ease is intended, the suggestion is to move it 8.5 mm toward End (53.5 to 62.0).
 Imports start with intent unconfirmed, so the first reading is an observation.
