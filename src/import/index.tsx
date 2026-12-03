@@ -131,16 +131,23 @@ export function ImportScreen() {
   return (
     <div className="im-screen">
       <header className="im-head">
-        <button type="button" data-testid="import-back" onClick={backToSample}>Back to the sample</button>
+        <button type="button" className="gn-quiet im-back" data-testid="import-back" onClick={backToSample}>Back to the sample</button>
         <h1>{STRINGS.checkMyPattern}</h1>
-        <p>
+        <p className="im-lead">
           Load a flat scan or digital crop of each piece (JPG or PNG). Your images stay in this browser and are never uploaded.
-          For each piece: set the scale, trace the stitching line, and place the matching notch.
         </p>
-        <p className="im-notice" data-testid="tilted-notice">{STRINGS.tiltedPhoto}</p>
-        <p className="im-notice" data-testid="estimate-label">{STRINGS.estimate}</p>
-        <p className="im-dim">Design intent is unconfirmed on imports: no ease is assumed, so differences are shown as observations until you confirm intent in the workbench.</p>
-        <p className="im-row">
+        <ol className="im-flow" aria-label="For each piece">
+          <li><strong>Set the scale</strong><span>Click the two ends of a known distance, such as a ruler.</span></li>
+          <li><strong>Trace the line</strong><span>Click along the stitching line, end to end.</span></li>
+          <li><strong>Place the notch</strong><span>Click the notch that should meet its partner.</span></li>
+        </ol>
+        <div className="im-notes">
+          <p className="im-notice" data-testid="tilted-notice">{STRINGS.tiltedPhoto}</p>
+          <p className="im-notice" data-testid="estimate-label">{STRINGS.estimate}</p>
+          <p className="im-notice im-dim">Design intent is unconfirmed on imports: no ease is assumed, so differences are shown as observations until you confirm intent in the workbench.</p>
+        </div>
+        <p className="im-row im-samples">
+          <span className="im-dim">No scan to hand? Try the samples:</span>
           {SAMPLES.map((s) => (
             <a key={s.id} className="im-link" href={`${base}samples/${s.file}`} download data-testid={`download-sample-${s.id}`}>
               {s.label}
@@ -148,7 +155,6 @@ export function ImportScreen() {
           ))}
         </p>
       </header>
-
       {problem && (
         <div className="im-error" role="alert" data-testid="import-error" data-code={problem.code}>
           <p>
@@ -159,15 +165,15 @@ export function ImportScreen() {
       )}
 
       <div className="im-toolbar" role="group" aria-label={`Image tools, acting on ${activeName}`}>
-        <span className="im-dim">Acting on: {activeName}</span>
-        <button type="button" data-testid="trace-undo" onClick={() => act.current?.undoPoint()}>Undo last point</button>
-        <button type="button" data-testid="trace-zoom-in" onClick={() => act.current?.zoomIn()}>Zoom in</button>
-        <button type="button" data-testid="trace-zoom-out" onClick={() => act.current?.zoomOut()}>Zoom out</button>
-        <button type="button" data-testid="trace-step-up" aria-label="Move selected point up" onClick={() => act.current?.nudge(0, -1)}>Up</button>
+        <span className="im-acting">Acting on: <strong>{activeName}</strong></span>
+        <span className="im-tool-group"><button type="button" data-testid="trace-undo" onClick={() => act.current?.undoPoint()}>Undo last point</button></span>
+        <span className="im-tool-group"><button type="button" data-testid="trace-zoom-in" onClick={() => act.current?.zoomIn()}>Zoom in</button>
+        <button type="button" data-testid="trace-zoom-out" onClick={() => act.current?.zoomOut()}>Zoom out</button></span>
+        <span className="im-tool-group"><button type="button" data-testid="trace-step-up" aria-label="Move selected point up" onClick={() => act.current?.nudge(0, -1)}>Up</button>
         <button type="button" data-testid="trace-step-down" aria-label="Move selected point down" onClick={() => act.current?.nudge(0, 1)}>Down</button>
         <button type="button" data-testid="trace-step-left" aria-label="Move selected point left" onClick={() => act.current?.nudge(-1, 0)}>Left</button>
-        <button type="button" data-testid="trace-step-right" aria-label="Move selected point right" onClick={() => act.current?.nudge(1, 0)}>Right</button>
-        <label htmlFor="im-step">Step (image px)</label>
+        <button type="button" data-testid="trace-step-right" aria-label="Move selected point right" onClick={() => act.current?.nudge(1, 0)}>Right</button></span>
+        <span className="im-tool-group im-step"><label htmlFor="im-step">Step (image px)</label>
         <input
           id="im-step"
           type="number"
@@ -176,7 +182,7 @@ export function ImportScreen() {
           data-testid="nudge-size"
           value={step}
           onChange={(e) => setStep(Number(e.target.value) > 0 ? Number(e.target.value) : 1)}
-        />
+        /></span>
       </div>
 
       <div className="im-panels">
@@ -200,7 +206,7 @@ export function ImportScreen() {
         ))}
       </div>
 
-      <section className="im-panel" aria-label="Landmarks">
+      <section className="im-panel im-final" aria-label="Landmarks">
         <h2 className="im-panel-title">Shared landmarks</h2>
         <div className="im-row">
           {shownNames.map((n, i) => (
@@ -215,7 +221,7 @@ export function ImportScreen() {
           Both pieces start at the same landmark
         </label>
         <ul className="im-todo" id="im-checklist" data-testid="import-checklist" aria-live="polite">
-          {missing.length === 0 ? <li>Ready: both pieces are set up.</li> : missing.map((m, i) => <li key={i}>{m.message}</li>)}
+          {missing.length === 0 ? <li className="im-ok">Ready: both pieces are set up.</li> : missing.map((m, i) => <li key={i}>{m.message}</li>)}
         </ul>
         <div className="im-row">
           <button type="button" className="gn-primary" data-testid="import-open-workbench" disabled={missing.length > 0} aria-describedby="im-checklist" onClick={openWorkbench}>Open in workbench</button>

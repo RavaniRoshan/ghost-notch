@@ -1,36 +1,95 @@
-.im-screen { max-width: 1200px; margin: 0 auto; padding: 12px; display: flex; flex-direction: column; gap: var(--gn-gap); }
-.im-head h1 { margin: 0 0 4px; font-size: 1.5rem; }
-.im-head p { margin: 4px 0; }
-.im-notice { background: var(--gn-panel); border: 1px solid var(--gn-panel-edge); border-left: 4px solid var(--gn-focus); border-radius: var(--gn-radius); padding: 8px 10px; }
-.im-dim { color: var(--gn-text-dim); font-size: 0.9rem; margin: 2px 0; }
-.im-link { color: var(--gn-text); padding: 10px 4px; display: inline-block; }
-.im-error { display: flex; gap: 12px; align-items: center; justify-content: space-between; background: #3b1620; border: 2px solid var(--gn-thread); border-radius: var(--gn-radius); padding: 10px 12px; }
+/* Import screen. Prefix im-. A three-step flow per piece: set the scale, trace the line, place the notch. */
+.im-screen { max-width: 1200px; margin: 0 auto; padding: var(--gn-s5) var(--gn-s4); display: flex; flex-direction: column; gap: var(--gn-s4); }
+
+/* ---------- Header and flow ---------- */
+.im-head { display: grid; gap: var(--gn-s3); }
+.im-head h1 { margin: 0; font-size: var(--gn-t-xl); }
+.im-head p { margin: 0; }
+.im-back { justify-self: start; padding: 0 var(--gn-s3); margin-left: calc(var(--gn-s3) * -1); }
+.im-back::before { content: '\2190'; margin-right: var(--gn-s2); }
+.im-lead { max-width: 60ch; }
+.im-flow { display: grid; grid-template-columns: 1fr; gap: var(--gn-s2); margin: 0; padding: 0; list-style: none; counter-reset: flow; }
+.im-flow li { display: grid; grid-template-columns: auto 1fr; column-gap: var(--gn-s3); align-items: center; padding: var(--gn-s3); background: var(--gn-surface-1); border: 1px solid var(--gn-border); border-radius: var(--gn-radius); counter-increment: flow; }
+.im-flow li::before { content: counter(flow); grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--gn-paper); color: var(--gn-ink); font-weight: 800; }
+.im-flow strong { font-size: var(--gn-t-md); }
+.im-flow span { font-size: var(--gn-t-sm); color: var(--gn-text-dim); }
+.im-notes { display: grid; grid-template-columns: 1fr; gap: var(--gn-s2); }
+.im-notice { padding: var(--gn-s3); background: var(--gn-surface-1); border: 1px solid var(--gn-border); border-left: 3px solid var(--gn-border-strong); border-radius: var(--gn-radius-sm); font-size: var(--gn-t-sm); }
+.im-dim { color: var(--gn-text-dim); font-size: var(--gn-t-sm); margin: 2px 0; }
+.im-samples { display: flex; flex-wrap: wrap; gap: var(--gn-s2); align-items: center; }
+.im-link { display: inline-flex; align-items: center; min-height: var(--gn-tap); padding: 0 var(--gn-s3); background: var(--gn-surface-2); border: 1px solid var(--gn-border-strong); border-radius: var(--gn-radius); font-size: var(--gn-t-sm); font-weight: 600; text-decoration: none; }
+.im-link:hover { border-color: #6a8d82; background: #2a443d; }
+@media (min-width: 900px) {
+  .im-flow, .im-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.im-error { display: flex; gap: var(--gn-s3); align-items: center; justify-content: space-between; background: var(--gn-late-soft); border: 2px solid var(--gn-thread); border-radius: var(--gn-radius); padding: var(--gn-s3) var(--gn-s4); }
 .im-error p { margin: 0; }
-.im-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: sticky; top: 0; z-index: 5; background: var(--gn-mat); padding: 6px 0; }
-.im-toolbar input { width: 5rem; min-height: var(--gn-tap); }
-.im-panels { display: grid; grid-template-columns: 1fr; gap: var(--gn-gap); }
+
+/* ---------- Tools ---------- */
+.im-toolbar { display: flex; flex-wrap: wrap; gap: var(--gn-s2) var(--gn-s4); align-items: center; padding: var(--gn-s2) var(--gn-s3); background: var(--gn-surface-1); border: 1px solid var(--gn-border); border-radius: var(--gn-radius); }
+.im-acting { font-size: var(--gn-t-sm); color: var(--gn-text-dim); }
+.im-acting strong { color: var(--gn-text); }
+.im-tool-group { display: inline-flex; flex-wrap: wrap; gap: var(--gn-s1); align-items: center; }
+.im-step { gap: var(--gn-s2); font-size: var(--gn-t-sm); }
+.im-toolbar input { width: 5rem; }
+@media (min-width: 900px) {
+  .im-toolbar { position: sticky; top: 0; z-index: 5; box-shadow: var(--gn-shadow-2); }
+}
+
+/* ---------- Piece panels ---------- */
+.im-panels { display: grid; grid-template-columns: 1fr; gap: var(--gn-s4); }
 @media (min-width: 900px) { .im-panels { grid-template-columns: 1fr 1fr; } }
-.im-panel { background: var(--gn-panel); border: 1px solid var(--gn-panel-edge); border-radius: var(--gn-radius); padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.im-panel-title { margin: 0; font-size: 1.1rem; }
-.im-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.im-row input[type='number'], .im-row select, .im-name input { min-height: var(--gn-tap); padding: 0 8px; max-width: 100%; }
-.im-name { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; }
-.im-check { display: flex; gap: 8px; align-items: center; min-height: var(--gn-tap); }
+.im-panel { background: var(--gn-surface-1); border: 1px solid var(--gn-border); border-radius: var(--gn-radius); padding: var(--gn-s4); display: flex; flex-direction: column; gap: var(--gn-s3); min-width: 0; box-shadow: var(--gn-shadow-1); }
+.im-panel-title { margin: 0; font-size: var(--gn-t-lg); }
+.im-row { display: flex; flex-wrap: wrap; gap: var(--gn-s2) var(--gn-s3); align-items: center; }
+.im-row input[type='number'] { width: 8rem; }
+.im-name { display: flex; flex-direction: column; gap: var(--gn-s1); font-size: var(--gn-t-sm); }
+.im-name input { min-width: 11rem; }
+.im-check { display: flex; gap: var(--gn-s2); align-items: center; min-height: var(--gn-tap); }
 .im-check input { width: 22px; height: 22px; }
-.im-hint { min-height: 2.6em; font-size: 0.9rem; }
-button[aria-pressed='true'] { background: var(--gn-mat-grid-strong); border-color: var(--gn-focus); }
-.im-stage { position: relative; overflow: hidden; height: min(60vh, 520px); min-height: 260px; background: var(--gn-mat-grid); border: 1px solid var(--gn-panel-edge); border-radius: var(--gn-radius); touch-action: none; cursor: crosshair; }
+
+/* The file picker is a drop-zone shaped box with a real button inside. */
+.im-file { display: flex; flex-direction: column; gap: var(--gn-s2); width: 100%; padding: var(--gn-s4); background: var(--gn-surface-2); border: 2px dashed var(--gn-border-strong); border-radius: var(--gn-radius); font-weight: 600; }
+.im-file input { display: block; }
+
+/* The three tools read as steps 1, 2, 3. The number is decoration (empty alt text), not part of the button name. */
+.im-tools { counter-reset: tool; gap: var(--gn-s2); }
+.im-tools button { counter-increment: tool; display: inline-flex; align-items: center; gap: var(--gn-s2); }
+.im-tools button::before { content: counter(tool) / ''; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid currentColor; border-radius: 50%; font-size: var(--gn-t-xs); }
+.im-tools button[aria-pressed='true']::before { background: var(--gn-paper); border-color: var(--gn-paper); color: var(--gn-ink); }
+
+.im-hint { min-height: 2.6em; padding: var(--gn-s2) var(--gn-s3); background: var(--gn-surface-2); border-left: 3px solid var(--gn-border-strong); border-radius: 0 var(--gn-radius-sm) var(--gn-radius-sm) 0; font-size: var(--gn-t-sm); }
+
+.im-stage {
+  position: relative; overflow: hidden; height: min(60vh, 520px); min-height: 280px;
+  background-color: var(--gn-mat);
+  background-image: linear-gradient(var(--gn-mat-grid) 1px, transparent 1px), linear-gradient(90deg, var(--gn-mat-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid var(--gn-mat-grid-strong); border-radius: var(--gn-radius); touch-action: none; cursor: crosshair;
+}
 .im-img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; user-select: none; -webkit-user-drag: none; image-rendering: auto; }
 .im-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Drawn over the user's own picture, so these keep high-contrast colours that read on any scan. */
 .im-trace { fill: none; stroke: var(--gn-thread); stroke-width: 2; }
 .im-scaleline { stroke: var(--gn-focus); stroke-width: 2; stroke-dasharray: 6 4; }
-.im-empty { margin: 16px; color: var(--gn-text-dim); }
+.im-empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: var(--gn-s4); text-align: center; color: var(--gn-text-dim); }
 .im-marker { position: absolute; transform: translate(-50%, -50%); min-width: 0; min-height: 0; width: 22px; height: 22px; padding: 0; border-width: 2px; cursor: grab; }
 .im-m-scale { background: var(--gn-focus); border-color: #000; border-radius: 2px; transform: translate(-50%, -50%) rotate(45deg); }
 .im-m-trace { background: var(--gn-paper); border-color: var(--gn-thread-ink); border-radius: 50%; width: 16px; height: 16px; }
 .im-m-notch { background: var(--gn-thread); border-color: #fff; border-radius: 0; width: 26px; height: 26px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .im-marker-on { outline: 3px solid var(--gn-focus); outline-offset: 3px; }
-.im-todo { margin: 0; padding-left: 20px; }
-.im-file input { display: block; margin-top: 4px; }
-@media (max-width: 480px) { .im-screen { padding: 8px; } .im-stage { height: 50vh; } }
-.im-inline-error { margin: 0; padding: 6px 8px; border-left: 4px solid var(--gn-thread); background: var(--gn-panel); font-size: 0.85rem; }
+.im-inline-error { margin: 0; padding: var(--gn-s2) var(--gn-s3); border-left: 4px solid var(--gn-thread); background: var(--gn-late-soft); border-radius: 0 var(--gn-radius-sm) var(--gn-radius-sm) 0; font-size: var(--gn-t-sm); }
+
+/* ---------- Landmarks and the way out ---------- */
+.im-todo { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--gn-s1); font-size: var(--gn-t-sm); }
+.im-todo li { padding-left: 1.6em; position: relative; }
+.im-todo li::before { content: '\25CB'; position: absolute; left: 0; color: var(--gn-text-dim); }
+.im-todo li.im-ok { color: var(--gn-ok); font-weight: 600; }
+.im-todo li.im-ok::before { content: '\25CF'; color: var(--gn-ok); }
+.im-final .gn-primary { min-height: 48px; padding: 0 var(--gn-s5); }
+@media (max-width: 480px) {
+  .im-screen { padding: var(--gn-s3); }
+  .im-stage { height: 50vh; }
+  .im-final .gn-primary { width: 100%; }
+}

@@ -259,7 +259,7 @@ export const PiecePanel = forwardRef<PanelHandle, Props>(function PiecePanel(pro
         {img && <span className="im-dim">{img.name} ({img.widthPx} x {img.heightPx} px)</span>}
       </div>
 
-      <div className="im-row" role="group" aria-label={`Tools for ${piece.name}`}>
+      <div className="im-row im-tools" role="group" aria-label={`Tools for ${piece.name}`}>
         <button type="button" data-testid={`tool-scale-${id}`} aria-pressed={tool === 'scale'} onClick={() => setTool('scale')}>Set scale</button>
         <button type="button" data-testid={`tool-trace-${id}`} aria-pressed={tool === 'trace'} onClick={() => setTool('trace')}>Trace line</button>
         <button type="button" data-testid={`place-notch-${id}`} aria-pressed={tool === 'notch'} onClick={() => setTool('notch')}>Place internal notch</button>
