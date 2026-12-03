@@ -1,0 +1,13 @@
+{
+ "ref": 180,
+ "mov": 180,
+ "residual": [
+  12,
+  -12
+ ],
+ "offset": [
+  12,
+  0
+ ],
+ "verdict": "mismatch"
+}

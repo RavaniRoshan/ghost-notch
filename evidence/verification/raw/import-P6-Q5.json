@@ -1,0 +1,33 @@
+{
+ "a": "P6",
+ "b": "Q5",
+ "displayScale": [
+  0.4928639875974692,
+  0.5546038966568364
+ ],
+ "tolMm": 0.5,
+ "worstCaseBoundMm": 3.652123192798765,
+ "got": {
+  "ref": 120,
+  "mov": 120,
+  "residual": [
+   -6,
+   6
+  ],
+  "offset": [
+   -6,
+   0
+  ],
+  "verdict": "mismatch"
+ },
+ "expected": {
+  "totals": [
+   120,
+   120
+  ],
+  "residual": [
+   -6,
+   6
+  ]
+ }
+}

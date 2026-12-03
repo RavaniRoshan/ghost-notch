@@ -1,0 +1,28 @@
+{
+ "r": {
+  "ref": 120,
+  "mov": 120,
+  "residual": [
+   -6,
+   6
+  ],
+  "offset": [
+   -6,
+   0
+  ],
+  "verdict": "observation"
+ },
+ "after": {
+  "ref": 120,
+  "mov": 120,
+  "residual": [
+   0,
+   0
+  ],
+  "offset": [
+   0,
+   0
+  ],
+  "verdict": "match"
+ }
+}

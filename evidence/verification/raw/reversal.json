@@ -1,0 +1,30 @@
+{
+ "fwd": {
+  "ref": 120,
+  "mov": 120,
+  "residual": [
+   -6,
+   6
+  ],
+  "offset": [
+   -6,
+   0
+  ],
+  "verdict": "mismatch"
+ },
+ "rev": {
+  "ref": 120,
+  "mov": 120,
+  "residual": [
+   6,
+   -6
+  ],
+  "offset": [
+   6,
+   0
+  ],
+  "verdict": "mismatch"
+ },
+ "fwdText": "On Second piece, the match mark is 6.0 mm early, measured from start.",
+ "revText": "On Second piece, the match mark is 6.0 mm late, measured from end."
+}

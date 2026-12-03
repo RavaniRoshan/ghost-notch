@@ -1,0 +1,20 @@
+{
+ "r": {
+  "ref": 120,
+  "mov": 132,
+  "residual": [
+   -1.6,
+   13.6
+  ],
+  "offset": [
+   -1.6,
+   12
+  ],
+  "verdict": "mismatch"
+ },
+ "sug": "The two seam totals differ by 12.0 mm beyond the declared ease (tolerance 2.0 mm). Moving a notch cannot fix a different seam length. Leave the paper pattern for review.\n\nStill differs: Match–End +13.6 mm.",
+ "truthTotals": {
+  "P": 120,
+  "Q": 120
+ }
+}

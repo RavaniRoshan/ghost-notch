@@ -1,0 +1,25 @@
+{
+ "unsupported": {
+  "text": "\"not-an-image.pdf\" is not a JPG or PNG image (it is application/pdf). Choose a .jpg or .png flat scan or digital crop of the piece. PDFs, GIFs and WebP files are not supported. Dismiss",
+  "code": "unsupported_file"
+ },
+ "corrupt": {
+  "text": "\"corrupt.png\" could not be read as an image. The file may be damaged. Export it again as a JPG or PNG and choose it again. Dismiss",
+  "code": "unreadable_image"
+ },
+ "afterGoodFile": null,
+ "zeroLength": null,
+ "outOfBounds": {
+  "text": "That point is outside the image. Click or nudge inside the picture (0 to 696 px across, 0 to 701 px down). Dismiss",
+  "code": "out_of_bounds"
+ },
+ "checklist": "Reference piece: The scale is not set: two scale points are needed. Reference piece has no internal notch yet. Second piece has no image.",
+ "openDisabled": false,
+ "notchBeforeScaleOrTooFar": {
+  "text": "The scale for Reference piece is not set. Set two scale points and their known distance before placing a notch. Dismiss",
+  "code": "missing_scale"
+ },
+ "coincidentScale": null,
+ "zeroMm": null,
+ "afterRecoveryScale": null
+}

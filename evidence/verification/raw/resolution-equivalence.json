@@ -1,0 +1,32 @@
+[
+ {
+  "r": {
+   "ref": 120,
+   "mov": 120,
+   "residual": [
+    -6,
+    6
+   ],
+   "offset": [
+    -6,
+    0
+   ],
+   "verdict": "observation"
+  }
+ },
+ {
+  "r": {
+   "ref": 120,
+   "mov": 120,
+   "residual": [
+    -6,
+    6
+   ],
+   "offset": [
+    -6,
+    0
+   ],
+   "verdict": "observation"
+  }
+ }
+]

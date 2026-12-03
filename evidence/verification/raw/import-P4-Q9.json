@@ -1,0 +1,33 @@
+{
+ "a": "P4",
+ "b": "Q9",
+ "displayScale": [
+  0.7389443715413412,
+  0.30814984093414494
+ ],
+ "tolMm": 0.5,
+ "worstCaseBoundMm": 7.3016425813468135,
+ "got": {
+  "ref": 120,
+  "mov": 120,
+  "residual": [
+   -6,
+   6
+  ],
+  "offset": [
+   -6,
+   0
+  ],
+  "verdict": "mismatch"
+ },
+ "expected": {
+  "totals": [
+   120,
+   120
+  ],
+  "residual": [
+   -6,
+   6
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "pageCount": 1,
+ "pageSizePt": [
+  594.95996,
+  841.91998
+ ],
+ "barPt": 141.6796812966797,
+ "barExpectedPt": 141.73228346456693,
+ "barErrorMm": -0.018556875893555494,
+ "toleranceMm": 0.25,
+ "lineMm": 179.99984428331567,
+ "oldAlongMm": 84.00004884318592,
+ "newAlongMm": 72.00003843295342,
+ "lineLenDomMm": 180.00024447740844,
+ "scalePtPerMm": 2.834639363959681,
+ "glyphPathsNearNew": 3,
+ "glyphPathsNearOld": 2,
+ "pathsOutsideMargin": 3,
+ "domClipped": false
+}

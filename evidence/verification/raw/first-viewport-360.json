@@ -1,0 +1,7 @@
+{
+ "walk-the-seam": true,
+ "total-reference": true,
+ "total-moving": true,
+ "mismatch-text": true,
+ "verdict": true
+}
