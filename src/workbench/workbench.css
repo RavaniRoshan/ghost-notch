@@ -208,3 +208,38 @@
   .wb-table tfoot tr { background: none; border-style: dashed; }
   .wb-table tfoot th, .wb-table tfoot td { border-top: 0; }
 }
+
+/* ---------- Round 2: shorter phone page, short headers, focusable scroll box ---------- */
+/* Header text: the full name is read by screen readers, the short one is drawn between 601 and 1199 px. */
+.wb-h-short { display: none; }
+@media (min-width: 601px) and (max-width: 1199px) {
+  .wb-h-short { display: inline; }
+  .wb-h-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wb-table thead th { white-space: nowrap; }
+  .wb-table th, .wb-table td { padding-left: var(--gn-s1); padding-right: var(--gn-s1); }
+  .wb-table .wb-num { width: 4em; }
+}
+.wb-table-wrap:focus-visible { outline: 3px solid var(--gn-focus, #f5c518); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .wb-panel { padding: var(--gn-s3); gap: var(--gn-s2); }
+  .wb-readout { padding: var(--gn-s3); gap: var(--gn-s2); }
+  .wb-h2 { font-size: var(--gn-t-md); }
+  .wb-stop { padding: var(--gn-s2) var(--gn-s3); font-size: var(--gn-t-sm); }
+  .wb-hide { padding: var(--gn-s2); font-size: var(--gn-t-xs); }
+  .wb-controls .wb-transport .wb-check { flex-basis: auto; min-height: 36px; margin-left: auto; }
+  /* One interval = name, then four figures on one row, then the ease field on its own line. */
+  .wb-table tbody tr, .wb-table tfoot tr { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px var(--gn-s2); padding: var(--gn-s2); margin-bottom: var(--gn-s2); }
+  .wb-table th[scope='row'] { padding: 0; }
+  .wb-table td:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .wb-table td:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .wb-table td:nth-child(5) { grid-column: 3; grid-row: 2; }
+  .wb-table td:nth-child(6) { grid-column: 4; grid-row: 2; }
+  .wb-table td:nth-child(4) { grid-column: 1 / -1; grid-row: 3; flex-direction: row; align-items: center; justify-content: space-between; align-self: auto; padding: 0; }
+  .wb-table td { padding: 0; }
+  .wb-table tfoot td:nth-child(4) { grid-column: 3; grid-row: 2; flex-direction: column; align-items: flex-start; justify-content: flex-end; }
+  .wb-table tfoot td:nth-child(5) { grid-column: 4; grid-row: 2; }
+  .wb-table td::before { font-size: 0.6875rem; }
+  .wb-table td:nth-child(4)::before { font-size: 0.75rem; }
+  .wb-table tbody tr[data-out='true'] td:nth-child(5), .wb-table tbody tr[data-out='true'] td:nth-child(6) { font-size: var(--gn-t-sm); }
+}

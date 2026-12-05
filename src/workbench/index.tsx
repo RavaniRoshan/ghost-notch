@@ -28,6 +28,11 @@ function isNarrow(): boolean {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 640px)').matches;
 }
 
+/** Column header with a short form for mid widths; the full name stays in the text for screen readers. */
+function Hd({ full, short }: { full: string; short: string }) {
+  return <><span className="wb-h-full">{full}</span><span className="wb-h-short" aria-hidden="true">{short}</span></>;
+}
+
 const VERDICT_TEXT = { match: 'Match', mismatch: 'Mismatch', observation: 'Observation' } as const;
 
 export function Workbench() {
@@ -261,18 +266,18 @@ export function Workbench() {
               {rows.map((r) => `${r.name} ${formatSignedMm(r.residual)}`).join(', ')}. The error cancels out over the whole seam.
             </p>
           )}
-          <div className="wb-table-wrap">
+          <div className="wb-table-wrap" role="region" aria-label="Intervals table" tabIndex={0}>
             <table data-testid="interval-table" aria-label="Intervals" className="wb-table">
               <thead>
                 <tr>
                   <th scope="col">Interval</th>
                   <th scope="col">{input.reference.name} (mm)</th>
                   <th scope="col">{input.moving.name} (mm)</th>
-                  <th scope="col">Intended ease (mm)</th>
-                  <th scope="col" title="Moving length minus reference length minus ease, for this interval only">Interval residual</th>
-                  <th scope="col" title="Where the moving mark sits against the reference mark, measured from the start">Offset from {start}</th>
-                  {showCompare && <th scope="col">Original residual</th>}
-                  {showCompare && <th scope="col">Original offset</th>}
+                  <th scope="col"><Hd full="Intended ease (mm)" short="Ease (mm)" /></th>
+                  <th scope="col" title="Moving length minus reference length minus ease, for this interval only"><Hd full="Interval residual" short="Residual" /></th>
+                  <th scope="col" title="Where the moving mark sits against the reference mark, measured from the start"><Hd full={`Offset from ${start}`} short="Offset" /></th>
+                  {showCompare && <th scope="col"><Hd full="Original residual" short="Orig. resid." /></th>}
+                  {showCompare && <th scope="col"><Hd full="Original offset" short="Orig. offset" /></th>}
                 </tr>
               </thead>
               <tbody>

@@ -1,10 +1,12 @@
-import { useMemo } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flatten, formatMm, pathLength, pointAt, reversePath, walkPose } from '../geometry';
 import type { Analysis, AnalyticPath, IntervalInput, Matrix, MismatchDescription, Pt } from '../geometry/types';
 import type { PieceInput } from '../state';
 import { MARK_LABELS, MarkGlyph, STRINGS } from '../shared';
 
 const DISPLAY_TOL = 0.1;
+const LABEL_TOP_PX = 44;
+const LABEL_BOTTOM_PX = 30;
 const apply = (m: Matrix, p: Pt): Pt => ({ x: m.a * p.x + m.c * p.y + m.e, y: m.b * p.x + m.d * p.y + m.f });
 const matrixCss = (m: Matrix) => `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`;
 
@@ -52,8 +54,9 @@ export function Figure(p: Props) {
     const refCutPts = refCut ? flatten(refCut, DISPLAY_TOL).pts : [];
     // View box: the reference plus the ghost at a spread of poses, so the picture never jumps.
     const all: Pt[] = [...refBand];
-    const stops = [0, 0.25, 0.5, 0.75, 1].map((f) => f * L);
-    if (analysis.firstMismatch) stops.push(analysis.firstMismatch.refD);
+    // The walk runs from the start to the stop (or the end when nothing mismatches), so those are the poses to frame.
+    // shortcut: scrubbing past the stop can push the ghost partly out of frame, when that matters add the end pose back.
+    const stops = [0, analysis.firstMismatch ? analysis.firstMismatch.refD : L];
     for (const d of stops) {
       const m = walkPose(refPath, movPath, d).matrix;
       for (const q of movBand) all.push(apply(m, q));
@@ -63,14 +66,52 @@ export function Figure(p: Props) {
     const pad = 12; // framing only: a little air around the curves so the ghost never touches the edge
     const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad;
     const minY = Math.min(...ys) - pad, maxY = Math.max(...ys) + pad;
-    return { refBand, movBand, movStitch, refStitch, movCutPts, refCutPts, vb: { x: minX, y: minY, w: maxX - minX, h: maxY - minY } };
+    return { refBand, movBand, movStitch, refStitch, movCutPts, refCutPts, box: { x: minX, y: minY, w: maxX - minX, h: maxY - minY } };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refPath, movPath, p.refFlipped, p.movFlipped, p.refPiece, p.movPiece, L, analysis.firstMismatch?.refD]);
 
   const d = Math.min(Math.max(p.playhead, 0), L);
   const pose = walkPose(refPath, movPath, d);
   const m = pose.matrix;
-  const { vb } = geo;
+  // Room for the HTML labels above and below the curves, converted from screen pixels to drawing units (framing only).
+  const [cw, setCw] = useState(0);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const k = (cw || 360) / geo.box.w;
+  const vb = { x: geo.box.x, w: geo.box.w, y: geo.box.y - LABEL_TOP_PX / k, h: geo.box.h + (LABEL_TOP_PX + LABEL_BOTTOM_PX) / k };
+  useLayoutEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+    setCw(el.clientWidth);
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => setCw(el.clientWidth));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  // Keep every label inside the box and off the other labels. Runs after each render; only touches margins.
+  useLayoutEffect(() => {
+    const box = canvasRef.current;
+    if (!box) return;
+    const labels = Array.from(box.querySelectorAll<HTMLElement>('.wb-lbl'));
+    for (const l of labels) { l.style.marginLeft = ''; l.style.marginTop = ''; }
+    const c = box.getBoundingClientRect();
+    if (c.width === 0) return;
+    for (const l of labels) {
+      const r = l.getBoundingClientRect();
+      if (r.left < c.left + 2) l.style.marginLeft = `${c.left + 2 - r.left}px`;
+      else if (r.right > c.right - 2) l.style.marginLeft = `${c.right - 2 - r.right}px`;
+    }
+    const placed: DOMRect[] = [];
+    for (const l of labels) {
+      let r = l.getBoundingClientRect();
+      for (const o of placed) {
+        if (r.left < o.right && o.left < r.right && r.top < o.bottom && o.top < r.bottom) {
+          l.style.marginTop = `${o.top - r.bottom - 2}px`;
+          r = l.getBoundingClientRect();
+        }
+      }
+      placed.push(r);
+    }
+  });
   // Labels near a side edge hang inward instead of being cut off (the shift is a CSS variable read by .wb-lbl).
   const pct = (q: Pt): React.CSSProperties => {
     const x = ((q.x - vb.x) / vb.w) * 100;
@@ -95,7 +136,7 @@ export function Figure(p: Props) {
 
   return (
     <figure className="wb-figure" data-testid="figure" aria-label="Pattern pieces and the walking ghost">
-      <div className="wb-canvas" style={{ aspectRatio: `${vb.w} / ${vb.h}` }}>
+      <div className="wb-canvas" ref={canvasRef} style={{ aspectRatio: `${vb.w} / ${vb.h}` }}>
         <svg viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`} role="img" aria-label={`${input.moving.name} ghost at ${formatMm(d)} along ${input.reference.name}`}>
           <defs>
             <pattern id="wb-grid" width="10" height="10" patternUnits="userSpaceOnUse">
